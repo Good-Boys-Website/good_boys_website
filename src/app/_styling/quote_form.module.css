@@ -11,15 +11,10 @@
   margin-bottom: 2rem;
 }
 
-.form,
-.autoComplete {
+.form {
   display: flex;
   flex-direction: column;
   width: 460px;
-}
-
-.autoComplete {
-  align-items: center;
 }
 
 .suggestionList {
@@ -47,9 +42,7 @@
 }
 
 .suggestionItem:hover {
-  color: var(--foreground);
   background-color: var(--gbGrayButton);
-  cursor: pointer;
 }
 
 .noMatches {
@@ -188,7 +181,7 @@
   .formInput,
   .formSelect,
   .formInputMessage {
-    background-color: #2e3f51;
+    background-color: var(--gbDarkCard);
     border: 1px solid var(--darkModeGray);
   }
   .suggestionList {
@@ -204,16 +197,13 @@
     border: none;
     color: var(--foreground);
   }
-  #dogBreedInput::placeholder {
-    color: var(--foreground);
-  }
   .formButton {
-    color: #f8f3f1;
-    background-color: #ca5c3d;
+    color: var(--gbCream);
+    background-color: var(--gbRed);
   }
   .formButton:hover {
-    color: #374d64;
-    background-color:  #d6d2d2;
+    color: var(--gbBlue);
+    background-color: var(--gbGrayButton);
   }
   .modal {
     background: rgba(3, 5, 6, 0.7);
@@ -232,9 +222,6 @@
   .suggestionList,
   .modalContent {
     width: 90%;
-  }
-  .autoComplete {
-    width: 100%;
   }
   .dogBreedButton {
     font-size: 24px;
@@ -261,7 +248,7 @@
   @media (prefers-color-scheme: dark) {
     .formButton {
       color: var(--foreground);
-       background-color: #ca5c3d;;
+      background-color: var(--gbRed);
     }
   }
 }

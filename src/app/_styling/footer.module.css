@@ -99,19 +99,18 @@
 
 @media (prefers-color-scheme: dark) {
   .footerButtonOne {
-    color: #f8f3f1;
-    background-color: #ca5c3d;
+    color: var(--gbCream);
+    background-color: var(--gbRed);
   }
   .footerButton {
-    background-color: #2e3f51;
-    border: 2px solid #2e3f51
+    background-color: var(--gbDarkCard);
+    border: 2px solid var(--gbDarkCard);
   }
 
   .contact,
   .contactAddress,
   .icon,
-  .link,
-  .copyright {
+  .link {
     color: var(--foreground);
   }
 }

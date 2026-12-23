@@ -70,19 +70,22 @@
   text-align: left;
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.4s ease-out;
   pointer-events: none;
 }
 
 .serviceSection.visible {
   opacity: 1;
   transform: translateY(0px);
-  transition: opacity 0.6s ease-in, transform 0.6s ease-in;
+  transition:
+    opacity 0.6s ease-in,
+    transform 0.6s ease-in;
   pointer-events: auto;
 }
 
-.sectionHeader,
-.bookingHeader {
+.sectionHeader {
   align-self: flex-start;
   font-family: "InstrumentSans", Arial, sans-serif;
   font-size: 42px;
@@ -95,7 +98,6 @@
 .copy,
 .copyTag {
   display: flex;
-
   flex-wrap: wrap;
   color: var(--gbGrayText);
   font-size: 24px;
@@ -137,78 +139,6 @@
   align-self: center;
 }
 
-/*.serviceMenu,
-.serviceMenuTwo {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  margin: 0rem 4rem 0rem 4rem;
-}
-
-.serviceCard {
-  background-color: #f1ecec;
-  padding: 1rem;
-  padding-bottom: 2rem;
-  margin-bottom: 4rem;
-  border-radius: 8px;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
-  pointer-events: none;
-}
-
-.serviceCardTwo {
-  background-color: #f1ecec;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem;
-  margin-bottom: 2rem;
-  border-radius: 8px;
-  width: 534px;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
-  pointer-events: none;
-}
-
-.visible {
-  opacity: 1;
-  transform: translateY(0px);
-  transition: opacity 0.6s ease-in, transform 0.6s ease-in;
-  pointer-events: auto;
-}
-
-.serviceName,
-.serviceNameTwo {
-  font-size: 22px;
-  font-weight: 600;
-  padding-bottom: 1rem;
-}
-
-.serviceNameTwo {
-  padding-bottom: 0rem;
-}
-
-.sizeAndPrice {
-  display: flex;
-  flex-direction: column;
-  width: 500px;
-}
-
-.option {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.5rem 0rem 0.5rem 0rem;
-  border-bottom: 1px solid var(--gbGrayButton);
-}
-
-.size,
-.servicePrice {
-  font-weight: 400;
-}*/
-
 .mainPage {
   display: flex;
   flex-direction: row;
@@ -219,11 +149,6 @@
 .firstTimeSection {
   margin-bottom: 4rem;
   margin-right: 2rem;
-}
-
-.bookingHeader {
-  text-align: center;
-  padding-left: 0rem;
 }
 
 .firstTimePhoto,
@@ -276,21 +201,12 @@
   .copyTag {
     color: var(--darkModeGray);
   }
-  .sectionHeader,
-  .bookingHeader {
+  .sectionHeader {
     color: var(--foreground);
   }
-  .buttonDescription {
-    color: var(--darkModeGray);
-  }
-  .serviceCard,
-  .serviceCardTwo {
-    color: var(--foreground);
-    background-color: #2e3f51;
-  }
-    .serviceItem,
-    .serviceItemDog {
-    background-color: #2e3f51;
+  .serviceItem,
+  .serviceItemDog {
+    background-color: var(--gbDarkCard);
   }
 }
 
@@ -300,10 +216,7 @@
     margin-bottom: 8rem;
   }
   .bookingButton {
-    font-family: "IntroRust", Arial, sans-serif;
-    font-size: 22px;
     padding: 1rem 1.4rem 1rem 1.4rem;
-    width: 400px;
   }
   .servicesBannerMobile,
   .bookingSection,
@@ -311,7 +224,6 @@
   .firstTimePhoto,
   .referralPhoto,
   .servicesButton,
-  .sizeAndPrice,
   .serviceSection,
   .serviceItem,
   .serviceItemDog,
@@ -356,23 +268,7 @@
     padding: 0rem 1rem 0rem 1rem;
     width: 100%;
   }
-  /*.serviceMenu,
-  .serviceMenuTwo {
-    flex-direction: column;
-    margin: 0rem 1rem 0rem 1rem;
-  }
-  .serviceCardTwo {
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-  }*/
-  .bookingHeader {
-    text-align: start;
-    padding-left: 1rem;
-    margin-bottom: 2rem;
-  }
   .bookingSection {
-    display: flex;
     flex-direction: column;
     align-items: center;
   }
@@ -431,7 +327,7 @@
     .bookingButton,
     .servicesButton {
       color: var(--foreground);
-      background-color: #ca5c3d;
+      background-color: var(--gbRed);
     }
   }
 }

@@ -61,17 +61,26 @@
   height: auto;
   margin-top: 2rem;
   border-radius: 8px;
+}
 
+/* Both photo versions fade in as they scroll into view (RevealImage). */
+.photo,
+.photoMobile {
   opacity: 0;
   transform: translateY(40px);
-  transition: opacity 0.4s ease-out, transform 0.8s ease-out;
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.8s ease-out;
   pointer-events: none;
 }
 
-.visible {
+.visible,
+.visibleMobile {
   opacity: 1;
   transform: translateY(0px);
-  transition: opacity 1.5s ease-in, transform 1s ease-in;
+  transition:
+    opacity 1.5s ease-in,
+    transform 1s ease-in;
   pointer-events: auto;
 }
 
@@ -101,8 +110,7 @@
   }
   .leftSection,
   .photoMobile,
-  .buttonLink,
-  .button {
+  .buttonLink {
     width: 100%;
   }
   .header,
@@ -127,18 +135,6 @@
     display: block;
     height: auto;
     margin-top: 2rem;
-
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.4s ease-out, transform 0.8s ease-out;
-    pointer-events: none;
-  }
-
-  .visibleMobile {
-    opacity: 1;
-    transform: translateY(0px);
-    transition: opacity 1.5s ease-in, transform 1s ease-in;
-    pointer-events: auto;
   }
 
   .photo {
@@ -154,18 +150,13 @@
   @media (prefers-color-scheme: dark) {
     .button {
       color: var(--foreground);
-      background-color: #ca5c3d;;
+      background-color: var(--gbRed);
     }
   }
 }
 
 @media (min-width: 1600px) {
-.page {
-  justify-content: space-evenly;
-}
-.section,
-.reviewsSection {
-  align-self: center;
-  width: 1600px;
-}
+  .page {
+    justify-content: space-evenly;
+  }
 }

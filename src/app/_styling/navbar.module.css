@@ -23,15 +23,17 @@
 }
 
 .navLogoDark {
- display: none;
+  display: none;
 }
 
-.link, .buttonText {
+.link,
+.buttonText {
   font-family: "IntroRust", Arial, sans-serif;
   font-size: 20px;
 }
 
-.navLogoMobile, .navLogoMobileDark,
+.navLogoMobile,
+.navLogoMobileDark,
 .menu {
   display: none;
 }
@@ -151,7 +153,6 @@
 
   .menu.active {
     display: block;
-    flex-direction: column;
     text-align: center;
     z-index: 1000;
   }
@@ -166,7 +167,7 @@
   }
 
   @media (prefers-color-scheme: dark) {
-    .mobileNav, .menuButtonBurger {
+    .mobileNav {
       background-color: var(--background);
     }
     .navLogoMobile {
@@ -178,8 +179,9 @@
       height: auto;
       margin-right: 3rem;
     }
-    .menuButtonBurger, .menuButtonBurger::before,
-    .menuButtonBurger::after  {
+    .menuButtonBurger,
+    .menuButtonBurger::before,
+    .menuButtonBurger::after {
       background-color: var(--foreground);
     }
     .menu {
@@ -189,8 +191,7 @@
       color: var(--foreground);
     }
     #hamMenuContainer {
-      background-color: #ca5c3d;
-      border: none;
+      background-color: var(--gbRed);
     }
   }
 }

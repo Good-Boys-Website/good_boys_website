@@ -39,14 +39,9 @@
 
 .sectionBest {
   display: flex;
-  justify-content: center;
   justify-content: space-evenly;
   padding-top: 4rem;
 }
-
-/*.intakeForm {
-  height: 600px;
-}*/
 
 .bookingSection {
   display: flex;
@@ -64,11 +59,8 @@
   width: 400px;
 }
 
-.spaDog,
 .spaDogThree,
 .spaDogBest {
-  width: 380px;
-  height: auto;
   border-radius: 8px;
 }
 
@@ -135,32 +127,20 @@
   margin-bottom: 4rem;
 }
 
-.copy,
-.copyBody,
-.copyBest {
+.copyBest,
+.copyBodyFamily {
   color: var(--gbGrayText);
   font-size: 24px;
   font-weight: 400;
   line-height: 1.5;
-  width: 340px;
+  margin-bottom: 2rem;
 }
 
 .copyBest {
   width: 550px;
-  margin-bottom: 2rem;
-}
-
-.copyBody,
-.copyBodyFamily {
-  width: 480px;
-  margin-bottom: 2rem;
 }
 
 .copyBodyFamily {
-  color: var(--gbGrayText);
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1.5;
   width: 600px;
 }
 
@@ -223,13 +203,11 @@
     color: var(--foreground);
   }
   .review {
-    background-color: #2e3f51;
+    background-color: var(--gbDarkCard);
   }
   .subHeader {
     color: var(--darkModeGray);
   }
-  .copy,
-  .copyBody,
   .copyBest,
   .copyBodyFamily,
   .copyHeader,
@@ -238,7 +216,7 @@
   }
   .bookingButton {
     color: var(--foreground);
-    background-color: #ca5c3d;
+    background-color: var(--gbRed);
   }
 }
 
@@ -248,12 +226,8 @@
     margin: 0rem;
   }
 
-  .header,
-  .subheader {
-    line-height: 56px;
-  }
-
   .header {
+    line-height: 56px;
     font-size: 48px;
     margin: 0rem 1rem 0rem 1rem;
     width: 90%;
@@ -276,11 +250,6 @@
 
   .section {
     flex-direction: column;
-    padding-top: 4rem;
-  }
-
-  .reviewsSection {
-    padding-top: 4rem;
   }
 
   .sectionHeader {
@@ -289,11 +258,6 @@
 
   .sectionBest {
     flex-direction: column;
-  }
-
-  .spaDog {
-    margin-bottom: 2rem;
-    border-radius: 0px;
   }
 
   .spaDogsSection {
@@ -312,8 +276,6 @@
 
   .sectionHeaderTwo,
   .sectionHeaderFamily,
-  .copyBody,
-  .spaDog,
   .spaDayButton,
   .spaDogThree,
   .copyHeader,
@@ -329,12 +291,8 @@
   }
 
   .bookingSection {
-    display: flex;
     flex-direction: column;
     align-items: center;
-  }
-  .bookingButtons:first-child {
-    margin-bottom: 0rem;
   }
   .bookingButtons {
     margin-right: 0rem;
@@ -347,18 +305,8 @@
     margin-bottom: 0rem;
   }
 
-  .sectionHeaderTwo {
-    margin-bottom: 2rem;
-  }
-
-  .copyBody,
-  .copyHeader,
-  .copy {
+  .copyHeader {
     font-size: 22px;
-  }
-
-  #copyBodyBottom {
-    margin-bottom: 2rem;
   }
 
   .spaSection,
@@ -394,7 +342,7 @@
   @media (prefers-color-scheme: dark) {
     .spaDayButton {
       color: var(--foreground);
-      background-color: #ca5c3d;
+      background-color: var(--gbRed);
     }
   }
 }

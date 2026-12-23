@@ -55,7 +55,7 @@
 
 .name {
   font-size: 42px;
-   font-weight: 600;
+  font-weight: 600;
 }
 
 .position {
@@ -121,22 +121,15 @@
       margin: 0rem 0rem 2rem 0rem;
     }
   }
-  @media (prefers-color-scheme: dark) {
-      .staffCard:first-child {
-    .bookButton {
-      color: var(--foreground);
-    }
-  }
-  }
 }
 
 @media (min-width: 1600px) {
-.header,
-.subheader {
-  margin-left: 28rem;
-}
-.staffSection {
-  align-self: center;
-  width: 1600px;
-}
+  .header,
+  .subheader {
+    margin-left: 28rem;
+  }
+  .staffSection {
+    align-self: center;
+    width: 1600px;
+  }
 }

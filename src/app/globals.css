@@ -1,8 +1,13 @@
+/* Global styles: the reset, the brand colors, the light and dark (system) themes, and the base
+   element styles every page shares. */
+
+/* The reset. The border makes every element borderless by default, buttons and form fields
+   included; the CSS modules add the borders they want. */
 * {
   box-sizing: border-box;
   padding: 0;
   margin: 0;
-  border: 0px solid red;
+  border: 0 solid;
 }
 
 :root {
@@ -10,11 +15,12 @@
   --gbBlue: #374d64;
   --gbGrayButton: #d6d2d2;
   --gbGrayText: #4f4d4d;
+  --gbCream: #f8f3f1;
+  --gbDarkCard: #2e3f51;
 
   --background: #f8f3f1;
   --foreground: black;
 
-  --darkModeBlack: #252525;
   --darkModeGray: #d6d2d2;
   --darkModeBody: #d6d2d2;
   --darkModeSuggestionList: #2b2a2a;
@@ -22,9 +28,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: black;
     --background: #374d64;
     --foreground: #f8f3f1;
+    color-scheme: dark;
   }
 }
 
@@ -86,12 +92,12 @@ button:hover {
 
 @media (prefers-color-scheme: dark) {
   button {
-    color: #f8f3f1;
-    background-color: #ca5c3d;
+    color: var(--gbCream);
+    background-color: var(--gbRed);
   }
   button:hover {
-    color: #374d64;
-    background-color: #d6d2d2;
+    color: var(--gbBlue);
+    background-color: var(--gbGrayButton);
   }
 }
 
@@ -104,25 +110,6 @@ button:hover {
   }
 }
 
-@keyframes fadeOut {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
 .fade-in {
   animation: fadeIn 1s ease-in-out;
-}
-
-.fade-out {
-  animation: fadeOut 1s ease-in-out;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
 }
