@@ -31,6 +31,7 @@ None yet. The site has been linked to the CMS, but nothing (posts, galleries, st
 
 Backend `docs/deploy.md` → Onboarding a client website, path B, for this repo:
 
+0. [ ] **[Rich]** Give Claude's `gh` token (`claude-code-3dwd`) access to this repo. It can push here but not open pull requests (`createPullRequest`: Resource not accessible by personal access token, 2026-12-23): its resource owner is `rmarafioti`, and this repo belongs to `Good-Boys-Website`. Either make a token owned by `Good-Boys-Website` with Contents, Pull requests and Workflows read and write on this repo (the organization may need to allow fine-grained tokens first), or move the repo to `rmarafioti`, which fixes steps 0 and 1 at once.
 1. [ ] **[Rich]** Install the `3dwd-sync` GitHub App on this repo. It is in the `Good-Boys-Website` organization, not `rmarafioti`, so the App must be installed on that organization (the App's settings must allow installation on any account if it is private), or the repo moved to `rmarafioti`.
 2. [ ] **[Backend session]** Add `Good-Boys-Website/good_boys_website` to `client-kit`'s `clients.json` with `autoMerge: false`.
 3. [ ] **[Rich]** Merge that, then run Sync. `docs/cms/` here was copied byte for byte from `client-kit`'s `main` on the `refactor` branch, so the run skips this repo while they match.
