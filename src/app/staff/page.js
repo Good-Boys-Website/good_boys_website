@@ -1,9 +1,9 @@
-"use clinet";
-
+// The Staff page: a card per staff member from _data, photo and text alternating sides on desktop.
 import Image from "next/image";
-import { staff } from "@/app/data/data";
 
-import styles from "@/app/styling/staff.module.css";
+import { staff } from "@/app/_data/data";
+
+import styles from "@/app/_styling/staff.module.css";
 
 function StaffCard({ name, position, photo }) {
   return (

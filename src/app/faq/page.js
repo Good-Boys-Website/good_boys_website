@@ -1,25 +1,12 @@
-"use client";
-
-import useVisibilityObserver from "../hooks/useVisibilityObserver";
+// The FAQ page: a banner photo (desktop and mobile versions), the questions and answers from
+// _data, and a link to book.
 import Image from "next/image";
-import { faqs } from "@/app/data/data";
-
-import styles from "@/app/styling/faq.module.css";
 import Link from "next/link";
 
-function FaqCard({ question, answer }) {
-  const [faqRef, faqRefVisible] = useVisibilityObserver(0.6);
+import FaqCard from "@/app/_components/FaqCard";
+import { faqs } from "@/app/_data/data";
 
-  return (
-    <li ref={faqRef} className={styles.faq}>
-      <p className={styles.question}>{question}</p>
-      <div className={styles.divider}></div>
-      <p className={`${styles.answer} ${faqRefVisible ? styles.visible : ""}`}>
-        {answer}
-      </p>
-    </li>
-  );
-}
+import styles from "@/app/_styling/faq.module.css";
 
 export default function Faq() {
   return (

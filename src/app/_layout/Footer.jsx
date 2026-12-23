@@ -1,12 +1,12 @@
-"use client";
-
-import Link from "next/link";
-import { FaFacebook } from "react-icons/fa";
-import { FaInstagram } from "react-icons/fa";
-
+// The site's footer: the mascot, the address, phone and email, the Book Now and Contact Us
+// buttons, the social links and the page links.
 import Image from "next/image";
+import Link from "next/link";
+import { FaFacebook, FaInstagram } from "react-icons/fa";
 
-import styles from "./footer.module.css";
+import { mascot } from "@/app/_data/data";
+
+import styles from "@/app/_styling/footer.module.css";
 
 export default function Footer() {
   return (
@@ -15,10 +15,10 @@ export default function Footer() {
         <div className={styles.leftContainer}>
           <Image
             className={styles.mascot}
-            src="https://res.cloudinary.com/do4shdwcc/image/upload/v1743860707/Poodle_GoodBoys_va3ted.svg"
-            alt="good boys lopgo featuring an illsutarion of a dog with sunglasses"
-            width={90}
-            height={81}
+            src={mascot.src}
+            alt={mascot.alt}
+            width={mascot.width}
+            height={mascot.height}
           />
           <div className={styles.contacts}>
             <p className={styles.contactAddress}>
@@ -47,14 +47,14 @@ export default function Footer() {
         <div className={styles.iconSection}>
           <a
             href="https://www.facebook.com/gboysdoggrooming"
-            aria-label="icon which links to the Good Boys Dog Grooming Facebook page."
+            aria-label="Good Boys Dog Grooming on Facebook"
             target="_blank"
           >
             <FaFacebook className={styles.icon} />
           </a>
           <a
             href="https://www.instagram.com/gbdoggrooming/?hl=en"
-            aria-label="icon which links to the Good Boys Dog Grooming Instagram page."
+            aria-label="Good Boys Dog Grooming on Instagram"
             target="_blank"
           >
             <FaInstagram className={styles.icon} />

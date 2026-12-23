@@ -1,3 +1,6 @@
+// The site's own data that isn't CMS content: the quote form's options, the reviews, the FAQs,
+// the staff and the mascot image.
+
 export const services = [
   "Grooming",
   "Specialty Grooming (designs, color)",
@@ -361,88 +364,10 @@ export const staff = [
   },
 ];
 
-export const serviceMenu = [
-  {
-    id: 1,
-    name: "Standard Groom",
-    options: [
-      { size: "Small", price: "$105+" },
-      { size: "Medium", price: "$135+" },
-      { size: "Large", price: "$175+" },
-      { size: "Extra Large", price: "$250+" },
-    ],
-  },
-  {
-    id: 2,
-    name: "Specialty Groom",
-    options: [
-      { size: "Small", price: "$120+" },
-      { size: "Medium", price: "$165+" },
-      { size: "Large", price: "$205+" },
-      { size: "Extra Large", price: "$280+" },
-    ],
-  },
-  {
-    id: 3,
-    name: "Specialty Groom + Color",
-    options: [
-      { size: "Small", price: "$150+" },
-      { size: "Medium", price: "$195+" },
-      { size: "Large", price: "$235+" },
-      { size: "Extra Large", price: "$310+" },
-    ],
-  },
-  {
-    id: 4,
-    name: "Short Hair Bath",
-    options: [
-      { size: "Small", price: "$58+" },
-      { size: "Medium", price: "$80+" },
-      { size: "Large", price: "$90+" },
-      { size: "Extra Large", price: "$100+" },
-    ],
-  },
-  {
-    id: 5,
-    name: "Long Hair Bath",
-    options: [
-      { size: "Small", price: "$70+" },
-      { size: "Medium", price: "$95+" },
-      { size: "Large", price: "$125+" },
-      { size: "Extra Large", price: "$210+" },
-    ],
-  },
-  {
-    id: 6,
-    name: "Face, Feet, Sanitary Trim",
-    options: [
-      { size: "Small", price: "$10" },
-      { size: "Medium", price: "$15" },
-      { size: "Large", price: "$20" },
-      { size: "Extra Large", price: "$25" },
-    ],
-  },
-];
-
-export const serviceMenuTwo = [
-  {
-    id: 1,
-    name: "Anal Gland Expression",
-    price: "$15",
-  },
-  {
-    id: 2,
-    name: "Toothbrushing",
-    price: "$8 (free for your first visit)",
-  },
-  {
-    id: 3,
-    name: "Nail Trim",
-    price: "$20",
-  },
-  {
-    id: 4,
-    name: "Nail File",
-    price: "$25",
-  },
-];
+// The Good Boys mascot, a poodle in sunglasses: in the footer and the form's success modal.
+export const mascot = {
+  src: "https://res.cloudinary.com/do4shdwcc/image/upload/v1743860707/Poodle_GoodBoys_va3ted.svg",
+  alt: "The Good Boys logo, an illustration of a dog wearing sunglasses",
+  width: 90,
+  height: 81,
+};
