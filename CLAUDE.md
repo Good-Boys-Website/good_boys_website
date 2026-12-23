@@ -1,0 +1,314 @@
+# CLAUDE.md — Good Boys Dog Grooming
+
+@docs/cms/client-website.md
+@docs/site.md
+
+## Project Overview
+
+The website of Good Boys Dog Grooming, a family-owned dog grooming salon at 1615 W Montrose Ave, Chicago. It is a static site for dog owners: the home page (hero, booking links, the grooming copy, a custom quote form and reviews), Services, FAQ, About, Staff and Contact Us, with a navbar and footer on every page. Booking itself happens in MoeGo (the Book now and I'm a new client links). The site has been linked to the 3D Web Dev Headless CMS by the site owner, but no CMS content is shown yet: nothing (posts, galleries, staff profiles) has been created in the portal, so the site is wired to fetch it (`cmsFetch()`, the revalidate route) and renders nothing from the CMS until an ability is built.
+
+The repo predates `rmarafioti/frontend_scaffold`, the template every 3D Web Dev client website now starts from. It was brought in line with it on the `refactor` branch (the template's layout, tooling, Code Style, the CMS placeholders and `client-kit`'s CI and `docs/cms/`), keeping the production look pixel for pixel. Where it still differs from the template is listed in Standard on every site and Progress.
+
+- **The site owner** manages CMS content in the CMS dashboard (`https://3dwebdev.com/dashboard`). They never edit that content in this repo.
+- **The CMS** stores the content, serves it from its public API, and calls this site's `POST /api/revalidate` whenever something changes.
+- **This repo** renders that content statically and builds every other page of the site.
+
+This site has no login, no database, no user accounts and no stored user data. Its connection to the CMS is specced in full in `docs/cms/` (the base, `client-website.md`, plus a doc per ability), and what is particular to this site in `docs/site.md`.
+
+The GitHub repo is `Good-Boys-Website/good_boys_website`, in the client's own organization rather than under `rmarafioti` like the other client repos. Production runs on Vercel (`docs/site.md`). The CMS API runs at `https://api.3dwebdev.com`.
+
+## Site Details
+
+This site's details (URL, Vercel project, media and image folders, pages, the forms' fields), the abilities it uses and its quirks are in `docs/site.md`.
+
+## Tech Stack Summary
+
+- Framework: Next.js (pinned, App Router) / JavaScript
+- Rendering: static. Server Components by default; CMS content is fetched at build/regeneration time.
+- CMS data: one `server-only` `cmsFetch()` plus a `getX()` function per resource (none yet), and `src/app/api/revalidate/route.js` for on-demand revalidation
+- Forms: the quote form (home page) and the contact form (`/contact_us`) send through EmailJS from the browser (`_hooks/useEmailForm.js`), each to its own EmailJS template. They move to the CMS's contact route next (`docs/cms/contact.md`).
+- Breed picker: Headless UI's Combobox (`@headlessui/react`)
+- Fonts: IntroRust and InstrumentSans, local files loaded with `next/font/local` in `layout.js`
+- Images: `next/image`. The site's own images are in Good Boys' own Cloudinary account (`do4shdwcc`); CMS images will come from this site's upload folder in 3DWD's Cloudinary account.
+- Analytics: Google Analytics (gtag), in `layout.js`
+- Icons: `react-icons`
+- Testing: Vitest
+- Hosting: Vercel
+
+## Project Architecture
+
+```
+root
+├── src/
+│   ├── test/
+│   │   ├── setup.js              *stubs server-only; sets the HEADLESS_CMS_* vars to undefined before each test
+│   │   └── helpers.js            *mockFetch (the only fake network)
+│   └── app/
+│       ├── _components/
+│       │   ├── forms/            *QuoteForm.jsx and DogBreedSelect.jsx (home page), ContactForm.jsx (/contact_us), MessageSentModal.jsx (both)
+│       │   ├── FaqCard.jsx       *one question and answer, fading in on scroll
+│       │   ├── QuoteButton.jsx   *home page: scrolls to the quote form
+│       │   ├── RevealImage.jsx   *an image that fades in on scroll (About)
+│       │   ├── RevealSection.jsx *a section that fades in on scroll (Services)
+│       │   └── ScrollToContent.jsx *home page: the floating next-section arrow (desktop)
+│       ├── _data/
+│       │   └── data.js           *the site's own data: quote form options, reviews, FAQs, staff, the mascot
+│       ├── _fonts/               *IntroRust-Base.otf and InstrumentSans.ttf
+│       ├── _hooks/               *client-only UI hooks: useEmailForm (EmailJS), useVisibility
+│       ├── _layout/              *Navbar.jsx and Footer.jsx
+│       ├── _lib/
+│       │   └── cmsFetch.js       *the only place the CMS API is called (server-only)
+│       ├── _styling/             *all module.css files, one per page or component
+│       ├── api/
+│       │   └── revalidate/
+│       │       └── route.js      *POST only: checks the webhook secret, expires the "cms" tag
+│       ├── about/ contact_us/ faq/ services/ staff/  *one page.js each
+│       ├── globals.css           *the reset, the brand colors, the dark (system) theme, base element styles
+│       ├── layout.js             *root layout (fonts, Google Analytics, Navbar, Footer, site-wide metadata)
+│       └── page.js               *home page
+├── public/                       *unused create-next-app files (the site's images are on Cloudinary)
+├── docs/
+│   ├── cms/                      *synced unchanged from client-kit, never edited here
+│   └── site.md                   *this site's details, the abilities it uses, its quirks
+├── .github/
+│   └── workflows/
+│       └── ci.yml                *copied unchanged from client-kit's templates/ci.yml: jobs cms (drift) and check (lint, Prettier check, test, build)
+├── .env.example                  *the HEADLESS_CMS_* and NEXT_PUBLIC_EMAILJS_* names, empty values
+├── .gitignore                    *create-next-app's, plus !.env.example so the example is committed
+├── .prettierignore               *docs/cms/, so npm run format never reformats the synced docs
+├── .prettierrc
+├── eslint.config.mjs             *ESLint (Next.js config), run with npm run lint
+├── jsconfig.json                 *the `@/*` → `src/*` import alias
+├── next.config.mjs               *images.remotePatterns: only Good Boys' Cloudinary account and this site's CMS folders
+├── vitest.config.mjs             *node environment, @ → src alias, setup file, mocks and stubs reset per test
+├── AGENTS.md                     *Next.js agent notes, written and re-added by `next dev`
+├── CLAUDE.md                     *project context, loaded automatically every session
+└── README.md                     *human-facing overview and local setup
+```
+
+*Folders prefixed with an underscore are excluded from routing. Every tested file has its `*.test.js` next to it (see Unit Tests). A `getX()` in `_lib/` and the components that render it are added per ability, once the site uses one (Patterns and Preferences).
+
+## The CMS Integration
+
+`docs/cms/` is the source of truth for everything between this site and the CMS. Follow it exactly. `client-website.md` is the base (env vars, the API, `cmsFetch()`, images, the revalidate route, the Next.js version check, testing) and is imported above. Each ability has its own doc beside it (`posts.md`, `galleries.md`), read when the work touches that ability. `docs/site.md` says which abilities this site uses.
+
+- **`docs/cms/` is synced from the client-kit repo and never edited here, not even a typo.** Every client website gets the same copy. Its facts come from the CMS backend's docs, and the backend's Documentation Sync keeps client-kit in step. If something in it looks wrong or out of date, tell Rich, and the backend session fixes it in client-kit.
+- **Sync pull requests:** client-kit's Sync workflow opens a PR from `3dwd-sync[bot]` (branch `3dwd-sync/…`) whenever `docs/cms/` changes. Those PRs auto-merge once CI passes, once Rich turns that on. Every other PR waits for Rich.
+- **CI** (`.github/workflows/ci.yml`) fails if `docs/cms/` differs from client-kit's main, or if a sync PR changes anything outside `docs/cms/`. While a sync PR is open, the drift check fails on other PRs until the sync merges.
+- **A docs-only merge doesn't redeploy:** the Vercel project skips the build when only `docs/` changed.
+- Before writing or changing any caching code, check the installed Next.js version as `docs/cms/client-website.md` → "Check the installed Next.js version" says. Read `AGENTS.md` (written by `next dev`) and the docs bundled in `node_modules/next/dist/docs/`, not memory. Next.js APIs change between versions.
+
+## Project Setup
+
+Kept from the template:
+
+- **`.gitignore`:** create-next-app ignores `.env*`, which also hides `.env.example`. `!.env.example` keeps it committed.
+- **`.prettierignore`:** lists `docs/cms/`, so `npm run format` never reformats the synced docs (any change there fails CI's drift check).
+- **`vitest.config.mjs`:** the node environment, the setup file, `resolve.alias` for @ → `src` (Vitest doesn't read the `jsconfig.json` paths), and `mockReset`, `unstubEnvs` and `unstubGlobals` set to true.
+- **`src/test/setup.js`:** stubs `server-only`, and sets the `HEADLESS_CMS_*` vars to undefined in a `beforeEach`, so a real key or secret can never reach a test.
+- **`next.config.mjs`:** `images.remotePatterns` allows only this site's own images (Good Boys' Cloudinary account, `do4shdwcc`) and its CMS folders (`docs/cms/client-website.md` → Images). The media folder is a `FILL:` marker until it is confirmed (docs/site.md). No `serverActions.bodySizeLimit`: the forms take no photos.
+- **npm warning:** npm 11 may warn that `unrs-resolver` (from `eslint-config-next`) and `sharp` have install scripts not yet approved. It's harmless: lint and the build run fine.
+
+## Standard on every site
+
+These are part of every 3D Web Dev client website. They are restyled per site but never removed without Rich saying so. This site doesn't have them yet; each is its own task, since both change what visitors see:
+
+- **The accessibility menu** (`_components/accessibility/` in the template): Theme (light or dark), Remove Font Style, and Font Size (four steps), with Reset. **Not built here yet.** It adds a visible button, and this site's dark theme is written as `prefers-color-scheme` media queries in every CSS module, so a menu choice that beats the system needs each of them reworked (the template's `:root[data-theme]` pattern). Its placement and look are Rich's call.
+- **The contact form through the CMS** (`docs/cms/contact.md`): **not yet.** Both forms still use EmailJS (Tech Stack Summary). Moving them means a `sendContactMessage` server action, a honeypot, the CMS's limits checked in the browser and on the server, and the quote form's service, breed and weight sent as `extras`; then EmailJS and its four `NEXT_PUBLIC_EMAILJS_*` vars are removed. The site owners' emails will then come from the CMS, formatted by it, rather than from the EmailJS templates.
+
+## Anti-Patterns to Avoid
+
+**Never call the CMS outside `cmsFetch()`:**
+`_lib/cmsFetch.js` is the only place the CMS API is called. It adds the API key, the cache tags and the hourly fallback, unwraps `{ data }` and throws on errors. A second fetch to the CMS anywhere else would drift from those rules.
+
+**Never expose a key or secret:**
+`HEADLESS_CMS_API_KEY`, `HEADLESS_CMS_WEBHOOK_SECRET` and `BUTTONDOWN_API_KEY` are server-only. Never prefix them with `NEXT_PUBLIC_`, never read them in a Client Component, never commit them, never log them or an Authorization header.
+
+**Never fetch CMS data from the browser:**
+No `useEffect` or client-side hook that calls the CMS. `cmsFetch()` imports `server-only`, and only Server Components call the `getX()` functions. A browser fetch would expose the key and render the content after the page loads, which hurts SEO.
+
+**Never send the contact form from the browser:**
+The target is the scaffold's: the forms call a `sendContactMessage` server action, which sends through the CMS's contact route and never puts a key in the browser. **This site is not there yet:** its two forms (`QuoteForm.jsx`, `ContactForm.jsx`) still send through EmailJS from the browser (`_hooks/useEmailForm.js`), whose keys are public by design. Moving them is its own task (Progress → Next). Don't add a third EmailJS form, and don't add any other browser-side sender.
+
+**A page must never quietly become dynamic:**
+Fast static pages and SEO are why this site exists. Don't use `cookies()`, `headers()`, `searchParams`, `cache: "no-store"` or `dynamic = "force-dynamic"` on any page. After any change to one that renders CMS content, confirm in the `next build` output that the page is still ○ or ●, not ƒ.
+
+**Never make a page a Client Component:**
+Pages and layouts stay Server Components, so they can export `metadata` and call `getX()`. `"use client"` goes only on a small interactive island (the forms, the mobile menu, the scroll effects).
+
+**Never render CMS text as HTML:**
+A post paragraph's text is rendered through FormattedText (`docs/cms/posts.md`, Paragraph formatting), which builds `<b>`, `<i>` and `<a>` elements from its markup. All other CMS text is a plain React text node. Never use `dangerouslySetInnerHTML`.
+
+**Never render an empty field:**
+Optional CMS fields may be `null`. Skip them; never render "`null`" or an empty heading.
+
+**Never hardcode CMS content:**
+Content the CMS manages comes only from the CMS. No sample posts, fallback copy or placeholder content for it in the repo. With nothing to show, render nothing or the site's chosen empty message.
+
+**Never add a redirect in front of the stored URL:**
+The CMS calls the exact URL it has stored. A www ↔ bare-domain redirect drops the Authorization header and breaks revalidation. Domain redirects are set up in Vercel only after checking that the stored URL is the one the site is served on.
+
+**The revalidate route does one thing:**
+Check the secret, expire the cms tag, respond. No other work, no logging of the request.
+
+**Never make aesthetic styling decisions:**
+No CSS frameworks, no component libraries (Headless UI's Combobox in `DogBreedSelect` predates this rule and stays), no color, font or spacing choices. Styling is owned entirely by Rich. The agent's only layout job is basic structural formatting (flexbox only) to keep content readable. The required styles are functional: `white-space: pre-line` on post paragraphs, so line breaks show; `max-width: 100%; height: auto` on CMS images, so a large photo never overflows its container; and links in post paragraphs keep the browser's underline.
+
+## Patterns and Preferences
+
+**One shared CMS fetch, one function per resource:**
+`cmsFetch(path, { tag, empty, notFound })` in `_lib/cmsFetch.js`, exactly as `docs/cms/client-website.md` → Fetching CMS data specs it: empty when `HEADLESS_CMS_API_URL` is unset (so the template and a new site build before they are wired up), the Bearer key, `next: { tags: ["cms", tag], revalidate: 3600 }`, the `notFound` value on a 404 when given, a throw on any other non-2xx, and the unwrapped data.
+
+Each CMS resource gets its own function in `_lib/`, named `getX`, which calls `cmsFetch` with its path, its own tag and its empty value. This site has none yet: a `getX` is added only when the site uses that ability and an ability doc in `docs/cms/` specs it. Adding one is a new `getX` file, its rendering per its ability doc, its test, and an update to `docs/site.md`.
+
+**Where CMS content renders is decided per client:**
+On its own route or inside an existing page through a component in `_components/`. Either way it is a Server Component that calls `getX()`, and the page builds static. Record the choice in `docs/site.md`.
+
+**`_hooks/` is for client-only UI:**
+Hooks there handle browser interaction (a modal, a menu, scroll visibility) and never fetch CMS data.
+
+**Server Components by default:**
+Add `"use client"` only to a small interactive island. No Context or state library unless more than one component actually needs the value.
+
+**Every image goes through `next/image`:**
+CMS images use the `src`, `width`, `height` and `altText` the CMS sends (`alt={altText}`), styled `max-width: 100%; height: auto`. The site's own images live in `public/` or in its own Cloudinary folder (`docs/site.md`), and also carry real `width`, `height` and alt.
+
+**The site's own data:**
+Data the site uses that isn't CMS content (a list of its own photos, for example) lives in `_data/`.
+
+**Every page has metadata:**
+Each page exports metadata with at least a title and description, since search is the reason the site is static. Today only the root layout does, so every page shares its title; per-page titles are a decision for Rich, since they change what shows in the browser tab and in search.
+
+**Saving notes:**
+When Rich asks to save or remember something, write it into the most fitting project md file (`CLAUDE.md`, `docs/site.md` or `README.md`, never `docs/cms/`), not only into private memory, so it survives a context clear. In plan mode, where only the plan file can be edited, put the doc edit in the plan.
+
+**In-line comments:**
+Keep all code readable and explicit. Comments explain the logic in more abstract code, and every comment must be validated and true. Each file has a header comment explaining its purpose.
+
+## Out of Scope (do not build)
+
+- Anything that writes to the CMS: no admin pages or editing of CMS content. The site owner uses the CMS dashboard. Once moved off EmailJS, the contact and quote forms are the one thing that sends to the CMS: the message, which the CMS saves and emails to the site owners (`docs/cms/contact.md`).
+- Any CMS endpoint not specced in `docs/cms/`.
+- Login, user accounts, a database, or storing any visitor data.
+- A page per post. The CMS sends `postId` (or `galleryId` for a gallery) in the revalidate body for when this is wanted later; it isn't built until Rich asks.
+
+## Code Style
+
+Formatting is Prettier with default settings (`.prettierrc`), run before every commit (`npm run format`), plus `npm run lint` clean.
+
+- **File naming:** components in PascalCase.jsx (`ContactForm.jsx`), hooks in camelCase.js prefixed with use (`useModal.js`), CSS modules in snake_case (`contact_form.module.css`), everything else camelCase.js (`cmsFetch.js`).
+- **File shape, top to bottom:** header comment → `"use client"` or `"use server"` if needed → imports (React, then Next, then third-party, then local, then styles) → module constants (`UPPER_SNAKE`) → helpers → the main export. Inside a component: hooks and state → derived values → handlers → JSX.
+- **Exports:** components and pages use `export default function Name`. Hooks and lib functions are named exports (`export function useModal`, `export async function sendContactMessage`).
+- **Functions:** function declarations for components, hooks and helpers. Arrows only inline (callbacks, `.map`).
+- **Naming:** CMS fetchers are `getX`. Booleans read as questions (`isOpen`, `hasPosts`). Use the vocabulary of `docs/cms/` (post, body, paragraph, image, link, gallery), not synonyms.
+- **Control flow:** early returns over nested if/else. No nested ternaries in JSX.
+- **Quotes:** Prettier's defaults (double quotes). The `docs/cms/` snippets already use them, so a copied snippet doesn't change on `npm run format`.
+
+## Code Review
+
+A review is read-only. It produces findings; it never edits code. Fixes are their own task: plan in plan mode, Rich approves, build, verify, PR.
+
+### Checklist
+
+1. **Style is consistent** with Code Style above. If two files do the same thing two ways and neither is documented, raise it as a decision.
+2. **No dead code:** unused imports, components, hooks, files, env vars, commented-out code.
+3. **Explicit, then DRY:** extract on the third copy, or the second when the copies could drift.
+4. **Comments are necessary and true**, and every file keeps an accurate header comment.
+5. **Docs match code:** the architecture tree, `docs/site.md`, Progress, `README.md` and `.env.example` describe what is in the repo.
+6. **The integration still matches `docs/cms/`:** run the "Done when" list of `client-website.md` and of each ability doc this site uses against the code.
+7. **The Anti-Patterns still hold:** `cmsFetch` only, secrets server-only, no browser fetch or browser email, static pages, no HTML injection, no empty fields, no hardcoded content, no aesthetic styling.
+8. **Every state renders:** for CMS content, nothing returned, optional fields empty, and each content case its ability doc lists; for the contact form, a field missing, a bad email, a send failure and a success; for the quote form, a missing service, breed or weight; on a light and a dark system.
+9. **Tooling is clean:** `npm test`, `npm run lint`, `npm run format` (no diff) and `npm run build` pass, with every page static, and the PR's CI (cms and check, which runs lint, the Prettier check, the tests and the build) is green.
+
+### Output
+
+Findings as a list, most important first. Each has: file and line, checklist item, what's wrong, proposed fix, and type: **bug**, **cleanup** or **doc**. Anything that needs Rich's style or spec call is marked **decision**, with no fix proposed until Rich decides.
+
+## Unit Tests
+
+Vitest, node environment. `npm test` runs the suite once; `npm run test:watch` while working. A failing test blocks a commit the same as a failing build.
+
+### What is tested
+
+The boundaries, where a mistake breaks the site silently or leaks a secret:
+
+- **`cmsFetch()`:** returns empty when `HEADLESS_CMS_API_URL` is unset, without calling fetch; sends `GET {url}{path}` with `Authorization: Bearer <key>`; passes `next: { tags: ["cms", tag], revalidate: 3600 }`; returns the unwrapped data; returns the `notFound` value on a `404` when one is given, and throws on a `404` when none is; throws on a non-2xx response (`401`, `429`, `500`).
+- **Each `getX()`:** one test of its wiring: the path, its tag and its empty value. (None yet: no ability is shown.)
+- **The revalidate route:** `401` with the documented body for a missing header, a wrong secret, and an unset `HEADLESS_CMS_WEBHOOK_SECRET`; `200` and the cms tag expired for the right secret. For the unset-secret case, send a full `Bearer <secret>`, not `"Bearer "` with nothing after it: header values are trimmed, so it arrives as `"Bearer"` and fails on length alone, and the test would pass even with the guard deleted.
+- **`sendContactMessage()`**, once the forms move to the CMS: as `docs/cms/contact.md` → Done when and the scaffold's tests say.
+- **A bug that was fixed:** write the failing test first, then fix the code, so it can't come back.
+
+Don't write a test for: static markup, styling, metadata, a constant, or Next.js behaviour itself. Rendering is checked by hand (see Manual testing).
+
+### The pattern every test follows
+
+- **Location and naming:** the test sits next to the file it tests (`cmsFetch.test.js`, `route.test.js`). Shared support lives in `src/test/`. One describe per unit; each it reads as a behaviour sentence: `it("throws when the CMS returns 401")`.
+- **Arrange → Act → Assert,** separated by a blank line. One behaviour per test.
+- **Test behaviour, not implementation:** assert on what was sent (URL, headers, body, next options) and what came back, or on the route's response, never on internals.
+- **Mock only the edges:**
+  - The network, through `mockFetch` in `src/test/helpers.js`, which replaces the global fetch. No test calls the real CMS or EmailJS.
+  - `revalidateTag` from `next/cache` (`vi.mock`), to assert which tag was expired.
+  - `server-only`, stubbed in `src/test/setup.js`, because it throws outside a Next.js server build.
+  - Env vars with `vi.stubEnv`, never real values. A real key or secret never appears in a test.
+  - Nothing else in our own code is mocked.
+- **Responses come from the contract:** CMS mock bodies use the shapes and messages in `docs/cms/`, copied word for word.
+- **Independent:** mocks and stubbed env vars reset after each test (`vitest.config.mjs`). Tests pass in any order and alone.
+- **No snapshots.**
+- **Same rules as the rest of the code:** Code Style and Code Review apply to test files too.
+
+### Manual testing
+
+Rendering and the live loop are tested by hand, as the Testing sections of `docs/cms/client-website.md` and each ability doc describe: local rendering against the CMS backend on port 4000, a static `next build`, and a wrong-secret `401` on the deployed route. The CMS operator then runs the webhook and live-update tests from the backend repo. Before the CMS is wired up, the site still builds and renders with no CMS content, since `cmsFetch()` returns empty while `HEADLESS_CMS_API_URL` is unset.
+
+The quote form and the contact form are checked in the browser on every change to them: a real message arrives.
+
+Content created in the CMS for testing belongs to the CMS database. List everything a test created so Rich can have the backend session delete it.
+
+## Workflow Checklist
+
+- Branch from an up-to-date main
+- Check the relevant spec (`docs/cms/client-website.md` plus the ability's doc for anything touching CMS content, and `docs/site.md`)
+- Create a plan in plan mode (EnterPlanMode / ExitPlanMode), never as a chat message
+- On approval, build
+- Checks after building:
+  - Self-review the diff against Code Review → Checklist
+  - `npm test` green; new or changed boundary code has tests per Unit Tests
+  - `npm run lint`, `npm run format` and `npm run build` are clean, and every page builds as static
+  - Every CMS call goes through `cmsFetch()`
+  - No secret is `NEXT_PUBLIC_`, committed, logged or read in a Client Component
+  - No aesthetic styling added
+  - Verified in the browser (`npm run dev`, then `next start` after a build), light and dark, at desktop and mobile widths: this site is live, so a change that isn't meant to change the look is compared against production
+  - Test content listed for deletion
+- Only commit once the code is reviewed and approved and every check is green
+- Commit, push and open a PR; the PR's CI (cms and check) must be green, then Rich merges it on GitHub
+
+When Rich says to commit, first update Progress below to describe the state after the PR merges, on the same branch. After a merge Rich runs `/clear`, so the next task starts from this file and `docs/` alone. Anything worth keeping must be written here first.
+
+## Progress
+
+`refactor` branch (this site's move to the template, before any CMS content):
+
+- Next 16.1.1 → 16.5.3 (16.1.1 had critical advisories) with React 19.3.1, both pinned. `npm audit` is clean.
+- The template's tooling: flat ESLint config (`npm run lint` had been broken since Next 16 removed `next lint`), Prettier (the whole repo formatted once), Vitest, `server-only`, `client-kit`'s CI and `docs/cms/`.
+- The template's layout: underscore folders, one CSS module per page or component in `_styling/`, header comments, named exports for hooks. Every page is a Server Component: their scroll effects and buttons moved into small client components (`RevealImage`, `RevealSection`, `FaqCard`, `QuoteButton`, `ContactForm`).
+- CMS placeholders: `cmsFetch()` and `/api/revalidate`, with their tests. No `getX()` yet.
+- Bugs fixed: the quote form refused to send while the optional Additional information was empty, and showed no message (it now sends); `useVisibility` could leave its observer connected; `<body>` had the class `undefined undefined` (the fonts had no `variable`); `next/image` would optimize any Cloudinary image from anyone's account; the hamburger and the success modal's close icon couldn't be used by keyboard; form labels weren't tied to their fields, and screen readers read field names such as "owner_name"; the quote form's heading was a second `h1` on the home page.
+- Dead code removed: the commented-out intake form and service menu, the unused `serviceMenu` and `serviceMenuTwo` data, unused state in `ScrollToContent`, unused CSS classes, rules and variables, and repeated or overridden declarations. The brand colors are now variables everywhere (`--gbRed`, `--gbBlue`, `--gbCream`, `--gbDarkCard` and the others in `globals.css`).
+- Checked against production: full-page screenshots of every page at 390, 1024, 1440 and 1920px, light and dark, plus the mobile menu, both forms' errors, the breed picker and the success modal, all pixel-identical to `main` except the contact form's email error, which now reads "Please enter a valid email address".
+
+Next, each its own task:
+
+1. **Onboard to `client-kit`** (backend `docs/deploy.md` → Onboarding, path B): the `3dwd-sync` App on this repo, the repo in `client-kit`'s `clients.json`, the ruleset requiring `cms` and `check`, auto-merge and the Vercel Ignored Build Step. See `docs/site.md` → Onboarding status.
+2. **Fill the markers:** the production URL and the CMS media folder (`grep -rn --exclude-dir=node_modules --exclude-dir=cms 'FILL:' .`).
+3. **Forms through the CMS** (Standard on every site).
+4. **The accessibility menu** (Standard on every site), once Rich decides its look.
+5. **Abilities**, once the site owner creates content in the portal and Rich decides where it goes: build its `getX()`, rendering and tests from its doc in `docs/cms/`, and record it in `docs/site.md`.
+6. **Decisions for Rich** (they change the look or the markup): `<button>` inside `<a>`/`<Link>` (invalid HTML, two tab stops per button), per-page titles and descriptions, `rel` on the external links, and the unused files in `public/`.
+
+## Plan Authoring
+
+When in plan mode, write the plan to be legible cold, understandable by someone who never saw the conversation that produced it. State what's being built, which files will be touched, and why this approach was chosen. Spell out what "same pattern as before" or "as discussed" means instead of writing it.
+
+## Delegating to Subagents
+
+Use subagents for research, exploration and investigation for a plan, and for completing smaller tasks.

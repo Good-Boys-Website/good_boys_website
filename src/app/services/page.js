@@ -1,53 +1,12 @@
-"use client";
-
+// The Services page: the banner, the booking buttons, the services and dog sizes Good Boys
+// offers, what sets it apart, and the promotions (first-time clients, referrals, reviews).
 import Image from "next/image";
 
-/*import { serviceMenu } from "../data/data";
-import { serviceMenuTwo } from "../data/data";*/
-import useVisibilityObserver from "../hooks/useVisibilityObserver";
-import styles from "@/app/styling/services.module.css";
+import RevealSection from "@/app/_components/RevealSection";
 
-/*function ServiceMenuCard({ name, options }) {
-  const [serviceRef, serviceRefVisible] = useVisibilityObserver(0.6);
-
-  return (
-    <li
-      ref={serviceRef}
-      className={`${styles.serviceCard} ${
-        serviceRefVisible ? styles.visible : ""
-      }`}
-    >
-      <p className={styles.serviceName}>{name}</p>
-      <div className={styles.sizeAndPrice}>
-        {options?.map((option, index) => (
-          <div className={styles.option} key={index}>
-            <p className={styles.size}>{option.size}</p>
-            <p className={styles.servicePrice}>{option.price}</p>
-          </div>
-        ))}
-      </div>
-    </li>
-  );
-}
-
-function ServiceMenuTwoCard({ name, price }) {
-  const [serviceRef, serviceRefVisible] = useVisibilityObserver(0.6);
-  return (
-    <li
-      ref={serviceRef}
-      className={`${styles.serviceCardTwo} ${
-        serviceRefVisible ? styles.visible : ""
-      }`}
-    >
-      <p className={styles.serviceNameTwo}>{name}</p>
-      <p className={styles.servicePrice}>{price}</p>
-    </li>
-  );
-}*/
+import styles from "@/app/_styling/services.module.css";
 
 export default function Services() {
-  const [serviceRef, serviceRefVisible] = useVisibilityObserver(0.1);
-
   return (
     <main className={`${styles.page} fade-in`}>
       <header className={styles.bannerSection}>
@@ -94,9 +53,10 @@ export default function Services() {
           </a>
         </div>
       </section>
-      <section
-        ref={serviceRef}
-        className={`${styles.serviceSection} ${serviceRefVisible ? styles.visible : ""}`}
+      <RevealSection
+        className={styles.serviceSection}
+        visibleClassName={styles.visible}
+        threshold={0.1}
       >
         <h3 className={styles.sectionHeader}>What Services We Offer</h3>
         <ul className={styles.copy}>
@@ -168,7 +128,7 @@ export default function Services() {
             <p className={styles.itemDescription}>75-150+ pounds.</p>
           </li>
         </ul>
-      </section>
+      </RevealSection>
       <div className={styles.mid_section}>
         <h2 className={styles.sectionHeader}>What sets Good Boys apart?</h2>
         <p className={styles.copyTag}>
@@ -188,27 +148,6 @@ export default function Services() {
         </p>
       </div>
       <article className={styles.promoSection}>
-        {/* <h1 className={styles.sectionHeader}>Services</h1>
-        <section className={styles.serviceSection}>
-          <ul className={styles.serviceMenu}>
-            {serviceMenu.map((service) => (
-              <ServiceMenuCard
-                key={service.id}
-                name={service.name}
-                options={service.options}
-              />
-            ))}
-          </ul>
-          <ul className={styles.serviceMenuTwo}>
-            {serviceMenuTwo.map((serviceTwo) => (
-              <ServiceMenuTwoCard
-                key={serviceTwo.id}
-                name={serviceTwo.name}
-                price={serviceTwo.price}
-              />
-            ))}
-          </ul>
-        </section> */}
         <h3 className={styles.sectionHeader}>Promos & Discounts</h3>
         <p className={styles.copyTag}>
           We value our customers and are grateful for your trust. To showcase

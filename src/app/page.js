@@ -1,12 +1,14 @@
-"use client";
-
+// The home page: the hero, the booking buttons, the grooming copy and photos, the quote form and
+// the reviews.
 import Image from "next/image";
-import QuoteForm from "./components/QuoteForm";
-import { reviews } from "./data/data";
-import ScrollToContent from "./components/ScrollToContent";
-
-import styles from "./page.module.css";
 import Link from "next/link";
+
+import QuoteButton from "@/app/_components/QuoteButton";
+import ScrollToContent from "@/app/_components/ScrollToContent";
+import QuoteForm from "@/app/_components/forms/QuoteForm";
+import { reviews } from "@/app/_data/data";
+
+import styles from "@/app/_styling/landing_page.module.css";
 
 function ReviewCard({ review, name }) {
   return (
@@ -18,17 +20,6 @@ function ReviewCard({ review, name }) {
 }
 
 export default function Home() {
-  const scrollToForm = () => {
-    setTimeout(() => {
-      const contactSection = document.getElementById("quoteform");
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
-        console.warn("Form section not found");
-      }
-    }, 200);
-  };
-
   return (
     <main className={`${styles.page} fade-in`}>
       <ScrollToContent />
@@ -55,18 +46,6 @@ export default function Home() {
           height={4032}
           priority
         />
-        {/*<div className={styles.intakeForm}>
-          <iframe
-            src="https://form.moego.pet/go/form?formId=531fada1d9c04b85995a109b44359401"
-            width="100%"
-            height="100%"
-            title="Intake Form"
-            frameborder="0"
-            scrolling="auto"
-            allow="payment; geolocation; microphone; camera"
-            sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals allow-downloads"
-          ></iframe>
-        </div>*/}
         <section className={styles.bookingSection}>
           <div className={styles.bookingButtons}>
             <a
@@ -108,9 +87,7 @@ export default function Home() {
               grooming styles, nail trimming, ear cleaning and plenty of dog
               treats. All while using high-end products, right for your dog.
             </p>
-            <button className={styles.quoteButton} onClick={scrollToForm}>
-              Get A Custom Quote
-            </button>
+            <QuoteButton className={styles.quoteButton} />
           </div>
           <div className={styles.spaDogsSection}>
             <Image

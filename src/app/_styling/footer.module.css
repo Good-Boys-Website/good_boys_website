@@ -1,0 +1,169 @@
+.footer {
+  font-family: "InstrumentSans", Arial, sans-serif;
+  background-color: var(--background);
+}
+
+.footerCtas {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0rem 3rem 2rem 3rem;
+  border-bottom: 1px solid var(--foreground);
+  border-top: 1px solid var(--foreground);
+}
+
+.leftContainer {
+  display: flex;
+  align-self: center;
+}
+
+.mascot {
+  width: 180px;
+  height: auto;
+  margin: 2rem 0rem 2rem 0rem;
+}
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: 2rem;
+}
+
+.contact,
+.contactAddress {
+  color: var(--foreground);
+  font-size: 18px;
+  font-weight: 400;
+  margin: 1rem;
+  text-decoration: underline;
+}
+
+.contactAddress {
+  text-decoration: none;
+}
+
+.buttonSection {
+  display: flex;
+}
+
+.footerButtonOne,
+.footerButton {
+  font-family: "IntroRust", Arial, sans-serif;
+  color: var(--foreground);
+  font-weight: bold;
+  font-size: 18px;
+  text-align: center;
+  padding: 1rem 1.4rem 1rem 1.4rem;
+  margin-left: 1rem;
+  border-radius: 8px;
+  width: 180px;
+  background-color: var(--gbGrayButton);
+  cursor: pointer;
+}
+
+.footerButtonOne {
+  color: var(--background);
+  background-color: var(--gbRed);
+}
+
+.linkSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.iconSection {
+  margin-left: 3rem;
+}
+
+.icon {
+  color: var(--background);
+  font-size: 24px;
+  margin: 0rem 1rem 0rem 1rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: 3rem;
+  width: 600px;
+}
+
+.link {
+  color: var(--background);
+  font-weight: 400;
+  margin: 0rem 4.2rem 2rem 4.2rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .footerButtonOne {
+    color: var(--gbCream);
+    background-color: var(--gbRed);
+  }
+  .footerButton {
+    background-color: var(--gbDarkCard);
+    border: 2px solid var(--gbDarkCard);
+  }
+
+  .contact,
+  .contactAddress,
+  .icon,
+  .link {
+    color: var(--foreground);
+  }
+}
+
+@media (max-width: 1000px) {
+  .footerCtas {
+    flex-direction: column;
+    margin: 0rem 1rem 0rem 1rem;
+  }
+
+  .leftContainer {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2rem;
+  }
+
+  .contacts {
+    margin-left: 0rem;
+  }
+
+  .mascot {
+    align-self: flex-start;
+    width: 100px;
+    margin-bottom: 1rem;
+  }
+  .buttonSection {
+    flex-direction: column;
+    width: 100%;
+  }
+  .footerButtonOne,
+  .footerButton {
+    text-align: center;
+    margin: 0rem 0rem 2rem 0rem;
+    width: 100%;
+  }
+  .linkSection {
+    flex-direction: column;
+  }
+
+  .iconSection {
+    align-self: center;
+    margin-left: 0rem;
+    padding: 2rem 0rem 2rem 0rem;
+  }
+
+  .links {
+    flex-direction: row;
+    justify-content: center;
+    margin: 0rem 1rem 2rem 1rem;
+    width: 90%;
+  }
+
+  .link {
+    margin: 0rem 1rem 1rem 1rem;
+  }
+}

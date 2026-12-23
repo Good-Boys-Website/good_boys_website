@@ -1,28 +1,21 @@
-"use client";
-
-import useVisibilityObserver from "../hooks/useVisibilityObserver";
-import Image from "next/image";
+// The About page: Nick and Arthur's story and mission, with photos that fade in on scroll (one
+// pair for desktop, beside the copy, and one for mobile, between its paragraphs).
 import Link from "next/link";
 
-import styles from "@/app/styling/about.module.css";
+import RevealImage from "@/app/_components/RevealImage";
+
+import styles from "@/app/_styling/about.module.css";
 
 export default function About() {
-  const [photo1Ref, photo1Visible] = useVisibilityObserver();
-  const [photo2Ref, photo2Visible] = useVisibilityObserver();
-  const [photoMobile1Ref, photoMobile1Visible] = useVisibilityObserver();
-  const [photoMobile2Ref, photoMobile2Visible] = useVisibilityObserver();
-
   return (
     <main className={`${styles.page} fade-in`}>
       <article className={styles.leftSection}>
         <h1 className={styles.header}>Meet Nick & Arthur</h1>
         <p className={styles.subheader}>Two dog-lovers with a mission.</p>
 
-        <Image
-          ref={photoMobile1Ref}
-          className={`${styles.photoMobile} ${
-            photoMobile1Visible ? styles.visibleMobile : ""
-          }`}
+        <RevealImage
+          className={styles.photoMobile}
+          visibleClassName={styles.visibleMobile}
           src="https://res.cloudinary.com/do4shdwcc/image/upload/v1747398710/gb_owners_c_crop_w_1400_h_1800_jxvarn.jpg"
           alt="photo of two dogs"
           width={1400}
@@ -45,15 +38,13 @@ export default function About() {
         </p>
         <p className={styles.copySection}>
           Arthur, the numbers whiz, holds a BA in Business Analytics and spends
-          his days crunching data as a full-time analyst. He takes the lead
-          in managing the admin and financial aspects of our furry venture.
+          his days crunching data as a full-time analyst. He takes the lead in
+          managing the admin and financial aspects of our furry venture.
         </p>
-        
-        <Image
-          ref={photoMobile2Ref}
-          className={`${styles.photoMobile} ${
-            photoMobile2Visible ? styles.visibleMobile : ""
-          }`}
+
+        <RevealImage
+          className={styles.photoMobile}
+          visibleClassName={styles.visibleMobile}
           src="https://res.cloudinary.com/do4shdwcc/image/upload/v1744681698/IMG_5455_gamb5j.jpg"
           alt="photo of two dogs"
           width={1600}
@@ -82,18 +73,18 @@ export default function About() {
         </Link>
       </article>
       <article className={styles.sectionRight}>
-        <Image
-          ref={photo1Ref}
-          className={`${styles.photo} ${photo1Visible ? styles.visible : ""}`}
+        <RevealImage
+          className={styles.photo}
+          visibleClassName={styles.visible}
           src="https://res.cloudinary.com/do4shdwcc/image/upload/v1747398710/gb_owners_c_crop_w_1400_h_1800_jxvarn.jpg"
           alt="photo of two dogs"
           width={1400}
           height={1600}
           priority
         />
-        <Image
-          ref={photo2Ref}
-          className={`${styles.photo} ${photo2Visible ? styles.visible : ""}`}
+        <RevealImage
+          className={styles.photo}
+          visibleClassName={styles.visible}
           src="https://res.cloudinary.com/do4shdwcc/image/upload/v1744681698/IMG_5455_gamb5j.jpg"
           alt="photo of two dogs"
           width={1600}

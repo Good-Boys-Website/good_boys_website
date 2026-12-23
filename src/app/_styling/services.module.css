@@ -1,0 +1,344 @@
+.page {
+  font-family: "InstrumentSans", Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  color: var(--gbBlue);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.bannerSection {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4rem;
+  width: 100%;
+}
+
+.servicesBanner {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.servicesBannerMobile {
+  display: none;
+}
+
+.bannerCopy {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  text-align: center;
+  justify-content: center;
+  align-self: center;
+  line-height: 0.8;
+}
+
+.header,
+.subHeader {
+  font-size: 68px;
+  color: white;
+  z-index: 1000;
+}
+
+.subHeader {
+  font-size: 26px;
+  margin-top: 2rem;
+}
+
+.bookingSection {
+  display: flex;
+  justify-content: center;
+}
+
+.bookingButtons {
+  margin: 2rem 3rem 2rem 3rem;
+}
+
+.bookingButton {
+  font-family: "IntroRust", Arial, sans-serif;
+  font-size: 22px;
+  padding: 2rem 1.9rem 2rem 1.9rem;
+  width: 400px;
+}
+
+.serviceSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.4s ease-out;
+  pointer-events: none;
+}
+
+.serviceSection.visible {
+  opacity: 1;
+  transform: translateY(0px);
+  transition:
+    opacity 0.6s ease-in,
+    transform 0.6s ease-in;
+  pointer-events: auto;
+}
+
+.sectionHeader {
+  align-self: flex-start;
+  font-family: "InstrumentSans", Arial, sans-serif;
+  font-size: 42px;
+  font-weight: 600;
+  padding-top: 4rem;
+  padding-left: 4rem;
+  margin-bottom: 0.5rem;
+}
+
+.copy,
+.copyTag {
+  display: flex;
+  flex-wrap: wrap;
+  color: var(--gbGrayText);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.5;
+  padding-left: 4rem;
+}
+
+.serviceItem,
+.serviceItemDog {
+  display: flex;
+  flex-direction: column;
+  color: var(--foreground);
+  width: 300px;
+  height: 220px;
+  padding: 1rem;
+  margin: 1rem;
+  margin-left: 0rem;
+  border: 1px solid var(--gbGrayButton);
+  border-radius: 8px;
+  background-color: white;
+}
+
+.itemDescription {
+  font-weight: 300;
+  padding-top: 1rem;
+}
+
+.copyTag {
+  margin-bottom: 2rem;
+  width: 900px;
+}
+
+.serviceItemDog {
+  height: auto;
+}
+
+.mid_section {
+  align-self: center;
+}
+
+.mainPage {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin: 0rem 4rem 10rem 4rem;
+}
+
+.firstTimeSection {
+  margin-bottom: 4rem;
+  margin-right: 2rem;
+}
+
+.firstTimePhoto,
+.referralPhoto {
+  width: 636px;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+}
+
+.mainText {
+  color: var(--foreground);
+  font-weight: 600;
+  font-size: 22px;
+  padding-bottom: 0.5rem;
+}
+
+.subText {
+  color: var(--gbGrayText);
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+}
+
+.priceSection {
+  display: flex;
+  margin-bottom: 2rem;
+}
+
+.price,
+.priceReferral {
+  color: var(--foreground);
+  font-weight: 800;
+}
+
+.amount {
+  text-decoration: line-through;
+  font-weight: 600;
+}
+
+.nextService {
+  font-weight: 600;
+}
+
+.servicesButton {
+  margin-right: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .subText,
+  .copyTag {
+    color: var(--darkModeGray);
+  }
+  .sectionHeader {
+    color: var(--foreground);
+  }
+  .serviceItem,
+  .serviceItemDog {
+    background-color: var(--gbDarkCard);
+  }
+}
+
+/* mobile styling */
+@media (max-width: 1300px) {
+  .page {
+    margin-bottom: 8rem;
+  }
+  .bookingButton {
+    padding: 1rem 1.4rem 1rem 1.4rem;
+  }
+  .servicesBannerMobile,
+  .bookingSection,
+  .bookingButton,
+  .firstTimePhoto,
+  .referralPhoto,
+  .servicesButton,
+  .serviceSection,
+  .serviceItem,
+  .serviceItemDog,
+  .copyTag {
+    width: 100%;
+  }
+
+  .bannerSection {
+    flex-direction: column-reverse;
+  }
+  .servicesBanner {
+    display: none;
+  }
+  .servicesBannerMobile {
+    display: block;
+    height: auto;
+  }
+  .bannerCopy {
+    position: inherit;
+  }
+  .header,
+  .subHeader {
+    color: var(--gbBlue);
+    font-size: 48px;
+    line-height: 1.5;
+    text-align: start;
+    z-index: 999;
+    margin: 0rem 1rem 0rem 1rem;
+  }
+  .header {
+    margin-top: 2rem;
+  }
+  .subHeader {
+    color: var(--gbGrayText);
+    font-size: 24px;
+    margin-top: 2rem;
+    margin-bottom: 4rem;
+  }
+  .copy,
+  .copyTag {
+    flex-direction: column;
+    padding: 0rem 1rem 0rem 1rem;
+    width: 100%;
+  }
+  .bookingSection {
+    flex-direction: column;
+    align-items: center;
+  }
+  .bookingButtons:first-child {
+    margin-bottom: 1rem;
+  }
+  .bookingButtons {
+    margin-right: 0rem;
+    margin-left: 0rem;
+    width: 90%;
+  }
+  .sectionHeader {
+    padding-left: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .mainPage {
+    flex-direction: column;
+    margin: 0rem;
+  }
+  .firstTimeSection {
+    margin-right: 0rem;
+  }
+  .firstTimePhoto,
+  .referralPhoto {
+    height: auto;
+    margin-bottom: 2rem;
+    border-radius: 0px;
+  }
+  .mainText,
+  .subText,
+  .priceSection {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+
+  .referralSection {
+    margin-bottom: 6rem;
+  }
+  .buttonSection {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+  .servicesButton {
+    margin-bottom: 2rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    .header {
+      color: var(--foreground);
+    }
+    .subHeader {
+      color: var(--darkModeGray);
+    }
+    .bookingButton,
+    .servicesButton {
+      color: var(--foreground);
+      background-color: var(--gbRed);
+    }
+  }
+}
+
+@media (min-width: 1600px) {
+  .sectionHeader {
+    margin-left: 24rem;
+  }
+  .mainPage,
+  .serviceSection {
+    align-self: center;
+    width: 1600px;
+  }
+}
