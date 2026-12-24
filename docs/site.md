@@ -31,7 +31,7 @@ None yet. The site has been linked to the CMS, but nothing (posts, galleries, st
 
 Backend `docs/deploy.md` → Onboarding a client website, path B, for this repo:
 
-0. [x] **[Rich]** Moved the repo from the `Good-Boys-Website` organization to `rmarafioti`, so Claude's `gh` token (`claude-code-3dwd`, owned by `rmarafioti`) can open pull requests here.
+0. [ ] **[Rich]** Let Claude's `gh` token open pull requests here. The repo moved from the `Good-Boys-Website` organization to `rmarafioti`, but `gh pr create` still failed on 2026-12-24 (`createPullRequest`: Resource not accessible by personal access token). The fine-grained token `claude-code-3dwd` lists its repositories one by one, and the move doesn't add this one: add `good_boys_website` to its selected repositories, with Contents, Pull requests and Workflows read and write. Pushing works meanwhile, since git pushes over SSH.
 1. [x] **[Rich]** Installed the `3dwd-sync` GitHub App on this repo.
 2. [x] **[Backend session]** Added `rmarafioti/good_boys_website` to `client-kit`'s `clients.json` with `autoMerge: false` (client-kit PR #21).
 3. [x] **[Rich]** Merged that. `docs/cms/` here was copied byte for byte from `client-kit`'s `main` on the `refactor` branch, so Sync skips this repo while they match: there was no sync PR to merge.

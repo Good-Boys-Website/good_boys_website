@@ -305,7 +305,7 @@ When Rich says to commit, first update Progress below to describe the state afte
 
 Next, each its own task:
 
-1. **Finish onboarding to `client-kit`** (`docs/site.md` → Onboarding status, steps 5 and 6). Rich sets up the repo's auto-merge, head-branch deletion and `main` ruleset (requiring `cms` and `check`), plus the Vercel Ignored Build Step and the `HEADLESS_CMS_*` env vars. Then the backend session sets `autoMerge: true`.
+1. **Finish onboarding to `client-kit`** (`docs/site.md` → Onboarding status, steps 0, 5 and 6). Rich adds this repo to the `claude-code-3dwd` token's repositories, so `gh` can open pull requests here. Rich sets up the repo's auto-merge, head-branch deletion and `main` ruleset (requiring `cms` and `check`), plus the Vercel Ignored Build Step and the `HEADLESS_CMS_*` env vars. Then the backend session sets `autoMerge: true`.
 2. **The static image folder:** the client's folder in `do4shdwcc`, which Rich is asking the client for, to narrow its remotePattern.
 3. **Forms through the CMS** (Standard on every site): both forms onto the contact route (Resend). Rich tells the client on merge.
 4. **Abilities**, once the site owner creates content in the portal and Rich decides where it goes: build its `getX()`, rendering and tests from its doc in `docs/cms/`, and record it in `docs/site.md`.
