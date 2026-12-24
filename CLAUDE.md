@@ -15,7 +15,7 @@ The repo predates `rmarafioti/frontend_scaffold`, the template every 3D Web Dev 
 
 This site has no login, no database, no user accounts and no stored user data. Its connection to the CMS is specced in full in `docs/cms/` (the base, `client-website.md`, plus a doc per ability), and what is particular to this site in `docs/site.md`.
 
-The GitHub repo is `Good-Boys-Website/good_boys_website`, in the client's own organization rather than under `rmarafioti` like the other client repos. Production runs on Vercel (`docs/site.md`). The CMS API runs at `https://api.3dwebdev.com`.
+The GitHub repo is `rmarafioti/good_boys_website`, like the other client repos (it was in the client's `Good-Boys-Website` organization until December 2026). Production runs on Vercel at `https://www.gbgrooming.com` (`docs/site.md`). The CMS API runs at `https://api.3dwebdev.com`.
 
 ## Site Details
 
@@ -301,11 +301,12 @@ When Rich says to commit, first update Progress below to describe the state afte
 - The ten links styled as buttons wrapped a `<button>` (invalid HTML, two tab stops each). The text is now a `span.gbButton`, styled like `button` in `globals.css`, pixel-identical to production, hover included.
 - Per-page titles and descriptions on `/services`, `/faq`, `/about`, `/staff` and `/contact_us`, through a title template in `layout.js`. The home page's title and description are unchanged.
 - The CMS media folder is filled in (`goodboysdoggrooming`).
+- Onboarding path B step 4 is finished (`docs/site.md` → Onboarding status): the repo moved to `rmarafioti/good_boys_website`, and the production URL (`https://www.gbgrooming.com`) and the Vercel project (`good-boys-website`, team `rmarafiotis-projects`) are recorded, so no marker is left to fill.
 
 Next, each its own task:
 
-1. **Onboard to `client-kit`** (backend `docs/deploy.md` → Onboarding, path B): Rich is doing the outside-repo steps (`docs/site.md` → Onboarding status) and will say when they are done.
-2. **Fill the markers:** the production URL and the Vercel project (`grep -rn --exclude-dir=node_modules --exclude-dir=cms 'FILL:' .`), and the client's static image folder in `do4shdwcc`, which Rich is asking the client for, to narrow its remotePattern.
+1. **Finish onboarding to `client-kit`** (`docs/site.md` → Onboarding status, steps 5 and 6). Rich sets up the repo's auto-merge, head-branch deletion and `main` ruleset (requiring `cms` and `check`), plus the Vercel Ignored Build Step and the `HEADLESS_CMS_*` env vars. Then the backend session sets `autoMerge: true`.
+2. **The static image folder:** the client's folder in `do4shdwcc`, which Rich is asking the client for, to narrow its remotePattern.
 3. **Forms through the CMS** (Standard on every site): both forms onto the contact route (Resend). Rich tells the client on merge.
 4. **Abilities**, once the site owner creates content in the portal and Rich decides where it goes: build its `getX()`, rendering and tests from its doc in `docs/cms/`, and record it in `docs/site.md`.
 5. **The accessibility menu** (Standard on every site): a nice-to-have, once Rich decides its look.
