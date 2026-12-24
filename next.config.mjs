@@ -2,9 +2,9 @@
 // images and its CMS upload folders (docs/cms/client-website.md → Images), never from all of
 // res.cloudinary.com.
 
-// FILL: this website's CMS media folder (docs/site.md), given by the CMS. Until it is filled, the
-// two CMS entries below match nothing, which is safe: no CMS images are shown yet.
-const MEDIA_FOLDER = "media_folder";
+// This website's upload folder in 3DWD's Cloudinary account (docs/site.md), created by the CMS
+// on the site owner's first upload.
+const MEDIA_FOLDER = "goodboysdoggrooming";
 // The site's own images live in Good Boys' own Cloudinary account, not in 3DWD's.
 const STATIC_CLOUDINARY_ACCOUNT = "do4shdwcc";
 

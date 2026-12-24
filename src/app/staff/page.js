@@ -24,6 +24,12 @@ function StaffCard({ name, position, photo }) {
   );
 }
 
+export const metadata = {
+  title: "Our Staff",
+  description:
+    "Get to know the Good Boys crew, the groomers caring for your dog at our Chicago salon.",
+};
+
 export default function Staff() {
   return (
     <main className={`${styles.page} fade-in`}>

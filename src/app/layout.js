@@ -41,7 +41,11 @@ const instrumentSans = localFont({
 const GA_MEASUREMENT_ID = "G-82H5MVWKYB";
 
 export const metadata = {
-  title: "Premium Dog Grooming Chicago | Good Boys Dog Grooming",
+  // The home page's title; every other page sets its own, shown as "<page> | Good Boys Dog Grooming".
+  title: {
+    default: "Premium Dog Grooming Chicago | Good Boys Dog Grooming",
+    template: "%s | Good Boys Dog Grooming",
+  },
   description:
     "Luxury dog grooming salon in Chicago servicing canines of all shapes and sizes",
 };

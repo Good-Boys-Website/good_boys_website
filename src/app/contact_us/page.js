@@ -16,6 +16,12 @@ const HOURS = [
   { day: "Monday", time: "Closed" },
 ];
 
+export const metadata = {
+  title: "Contact Us",
+  description:
+    "Hours, location and how to reach Good Boys Dog Grooming at 1615 W Montrose Ave, Chicago.",
+};
+
 export default function ContactUs() {
   return (
     <main className={`${styles.page} fade-in`}>

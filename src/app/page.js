@@ -52,7 +52,9 @@ export default function Home() {
               href="https://booking.moego.pet/ol/GoodBoysDogGrooming/book"
               target="_blank"
             >
-              <button className={styles.bookingButton}>Book now</button>
+              <span className={`gbButton ${styles.bookingButton}`}>
+                Book now
+              </span>
             </a>
           </div>
           <div className={styles.bookingButtons}>
@@ -60,9 +62,9 @@ export default function Home() {
               href="https://form.moego.pet/go/form?formId=531fada1d9c04b85995a109b44359401"
               target="_blank"
             >
-              <button className={styles.bookingButton}>
+              <span className={`gbButton ${styles.bookingButton}`}>
                 I&apos;m a new client
-              </button>
+              </span>
             </a>
           </div>
         </section>
@@ -128,7 +130,9 @@ export default function Home() {
               </li>
             </ul>
             <Link href="/services">
-              <button className={styles.spaDayButton}>Book A Spa Day</button>
+              <span className={`gbButton ${styles.spaDayButton}`}>
+                Book A Spa Day
+              </span>
             </Link>
           </div>
           <Image

@@ -6,6 +6,12 @@ import RevealImage from "@/app/_components/RevealImage";
 
 import styles from "@/app/_styling/about.module.css";
 
+export const metadata = {
+  title: "About Us",
+  description:
+    "Meet Nick & Arthur, the two dog-lovers behind Good Boys Dog Grooming, a family-owned salon in Chicago.",
+};
+
 export default function About() {
   return (
     <main className={`${styles.page} fade-in`}>
@@ -69,7 +75,7 @@ export default function About() {
           tail-wagging adventure. Welcome to the Good Boys family!
         </p>
         <Link href="/services" className={styles.buttonLink}>
-          <button className={styles.button}>Book Now</button>
+          <span className={`gbButton ${styles.button}`}>Book Now</span>
         </Link>
       </article>
       <article className={styles.sectionRight}>

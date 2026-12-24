@@ -73,7 +73,21 @@ ul {
   list-style-type: none;
 }
 
-button {
+/* A link that looks like a button: its text is a span.gbButton inside the <a> or <Link>, never a
+   <button>, which would be a second control inside the link. :where() keeps each selector at the
+   same specificity as the plain button one, so the CSS modules override both alike. */
+span:where(.gbButton) {
+  display: inline-block;
+  text-align: center;
+  line-height: normal;
+  font-weight: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  text-indent: 0;
+}
+
+button,
+span:where(.gbButton) {
   font-family: "IntroRust", Arial, sans-serif;
   color: var(--foreground);
   font-size: 18px;
@@ -85,17 +99,20 @@ button {
   transition: 0.2s ease-in-out;
 }
 
-button:hover {
+button:hover,
+span:where(.gbButton):hover {
   color: var(--background);
   background-color: var(--gbBlue);
 }
 
 @media (prefers-color-scheme: dark) {
-  button {
+  button,
+  span:where(.gbButton) {
     color: var(--gbCream);
     background-color: var(--gbRed);
   }
-  button:hover {
+  button:hover,
+  span:where(.gbButton):hover {
     color: var(--gbBlue);
     background-color: var(--gbGrayButton);
   }
