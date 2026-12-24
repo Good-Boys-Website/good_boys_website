@@ -6,6 +6,12 @@ import RevealSection from "@/app/_components/RevealSection";
 
 import styles from "@/app/_styling/services.module.css";
 
+export const metadata = {
+  title: "Grooming Services",
+  description:
+    "Baths, haircuts, specialty grooming, nail trims, ear cleaning and tooth brushing for dogs of every size at our Chicago salon on W Montrose Ave. Book online.",
+};
+
 export default function Services() {
   return (
     <main className={`${styles.page} fade-in`}>
@@ -39,7 +45,7 @@ export default function Services() {
             href="https://booking.moego.pet/ol/GoodBoysDogGrooming/book"
             target="_blank"
           >
-            <button className={styles.bookingButton}>Book now</button>
+            <span className={`gbButton ${styles.bookingButton}`}>Book now</span>
           </a>
         </div>
         <div className={styles.bookingButtons}>
@@ -47,9 +53,9 @@ export default function Services() {
             href="https://form.moego.pet/go/form?formId=531fada1d9c04b85995a109b44359401"
             target="_blank"
           >
-            <button className={styles.bookingButton}>
+            <span className={`gbButton ${styles.bookingButton}`}>
               I&apos;m a new client
-            </button>
+            </span>
           </a>
         </div>
       </section>
@@ -226,13 +232,17 @@ export default function Services() {
                 href="http://yelp.com/biz/good-boys-dog-grooming-chicago#reviews"
                 target="_blank"
               >
-                <button className={styles.servicesButton}>Yelp</button>
+                <span className={`gbButton ${styles.servicesButton}`}>
+                  Yelp
+                </span>
               </a>
               <a
                 href="https://www.google.com/search?sca_esv=4fa71b8dbfa83ed9&rlz=1C5CHFA_enUS943US943&si=AMgyJEtREmoPL4P1I5IDCfuA8gybfVI2d5Uj7QMwYCZHKDZ-E0_vxXI22xmSkyM9ifaMi4ct_34JuFvg-Xjy1MroYnIAmC0H7TXHavDuqHjtQ_f0tQEzmLrv5_NscvJhdM30ZlvWFoFjM4bMPiCQxKckbQK5_0_C-A%3D%3D&q=Good+Boys+Dog+Grooming+Reviews&sa=X&ved=2ahUKEwjZlr3TgMSNAxVwKlkFHdTkMQwQ0bkNegQIKRAE&biw=1440&bih=703&dpr=2"
                 target="_blank"
               >
-                <button className={styles.servicesButton}>Google</button>
+                <span className={`gbButton ${styles.servicesButton}`}>
+                  Google
+                </span>
               </a>
             </div>
           </section>

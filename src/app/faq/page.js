@@ -8,6 +8,12 @@ import { faqs } from "@/app/_data/data";
 
 import styles from "@/app/_styling/faq.module.css";
 
+export const metadata = {
+  title: "FAQ",
+  description:
+    "Answers to common questions about grooming appointments, pricing and what to expect at Good Boys Dog Grooming in Chicago.",
+};
+
 export default function Faq() {
   return (
     <main className={`${styles.page} fade-in`}>
@@ -38,7 +44,7 @@ export default function Faq() {
       </ul>
       <section data-scroll-section className={styles.buttonSection}>
         <Link href="/services" className={styles.buttonLink}>
-          <button className={styles.button}>Book A Spa Day</button>
+          <span className={`gbButton ${styles.button}`}>Book A Spa Day</span>
         </Link>
       </section>
     </main>

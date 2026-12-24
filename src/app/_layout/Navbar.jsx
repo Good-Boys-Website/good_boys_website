@@ -88,7 +88,7 @@ export default function Navbar() {
           <p className={styles.link}>CONTACT US</p>
         </Link>
         <Link href="/services">
-          <button className={styles.buttonText}>BOOK HERE</button>
+          <span className={`gbButton ${styles.buttonText}`}>BOOK HERE</span>
         </Link>
       </nav>
 

@@ -15,7 +15,7 @@ The repo predates `rmarafioti/frontend_scaffold`, the template every 3D Web Dev 
 
 This site has no login, no database, no user accounts and no stored user data. Its connection to the CMS is specced in full in `docs/cms/` (the base, `client-website.md`, plus a doc per ability), and what is particular to this site in `docs/site.md`.
 
-The GitHub repo is `Good-Boys-Website/good_boys_website`, in the client's own organization rather than under `rmarafioti` like the other client repos. Production runs on Vercel (`docs/site.md`). The CMS API runs at `https://api.3dwebdev.com`.
+The GitHub repo is `rmarafioti/good_boys_website`, like the other client repos (it was in the client's `Good-Boys-Website` organization until December 2026). Production runs on Vercel at `https://www.gbgrooming.com` (`docs/site.md`). The CMS API runs at `https://api.3dwebdev.com`.
 
 ## Site Details
 
@@ -26,7 +26,7 @@ This site's details (URL, Vercel project, media and image folders, pages, the fo
 - Framework: Next.js (pinned, App Router) / JavaScript
 - Rendering: static. Server Components by default; CMS content is fetched at build/regeneration time.
 - CMS data: one `server-only` `cmsFetch()` plus a `getX()` function per resource (none yet), and `src/app/api/revalidate/route.js` for on-demand revalidation
-- Forms: the quote form (home page) and the contact form (`/contact_us`) send through EmailJS from the browser (`_hooks/useEmailForm.js`), each to its own EmailJS template. They move to the CMS's contact route next (`docs/cms/contact.md`).
+- Forms: the quote form (home page) and the contact form (`/contact_us`) send through EmailJS from the browser (`_hooks/useEmailForm.js`), each to its own EmailJS template. They move to the CMS's contact route next (`docs/cms/contact.md`), which emails through Resend; the client is told of the move when that PR merges.
 - Breed picker: Headless UI's Combobox (`@headlessui/react`)
 - Fonts: IntroRust and InstrumentSans, local files loaded with `next/font/local` in `layout.js`
 - Images: `next/image`. The site's own images are in Good Boys' own Cloudinary account (`do4shdwcc`); CMS images will come from this site's upload folder in 3DWD's Cloudinary account.
@@ -106,15 +106,15 @@ Kept from the template:
 - **`.prettierignore`:** lists `docs/cms/`, so `npm run format` never reformats the synced docs (any change there fails CI's drift check).
 - **`vitest.config.mjs`:** the node environment, the setup file, `resolve.alias` for @ → `src` (Vitest doesn't read the `jsconfig.json` paths), and `mockReset`, `unstubEnvs` and `unstubGlobals` set to true.
 - **`src/test/setup.js`:** stubs `server-only`, and sets the `HEADLESS_CMS_*` vars to undefined in a `beforeEach`, so a real key or secret can never reach a test.
-- **`next.config.mjs`:** `images.remotePatterns` allows only this site's own images (Good Boys' Cloudinary account, `do4shdwcc`) and its CMS folders (`docs/cms/client-website.md` → Images). The media folder is a `FILL:` marker until it is confirmed (docs/site.md). No `serverActions.bodySizeLimit`: the forms take no photos.
+- **`next.config.mjs`:** `images.remotePatterns` allows only this site's own images (Good Boys' Cloudinary account, `do4shdwcc`) and its CMS folders (`docs/cms/client-website.md` → Images). The media folder is `goodboysdoggrooming`; the static pattern allows the whole `do4shdwcc` account until the client confirms its folder (docs/site.md). No `serverActions.bodySizeLimit`: the forms take no photos.
 - **npm warning:** npm 11 may warn that `unrs-resolver` (from `eslint-config-next`) and `sharp` have install scripts not yet approved. It's harmless: lint and the build run fine.
 
 ## Standard on every site
 
-These are part of every 3D Web Dev client website. They are restyled per site but never removed without Rich saying so. This site doesn't have them yet; each is its own task, since both change what visitors see:
+These are part of every 3D Web Dev client website. They are restyled per site but never removed without Rich saying so. This site doesn't have them yet; each is its own task, since both change what visitors see. Rich decided the accessibility menu is a nice-to-have here, done after the forms and the abilities:
 
-- **The accessibility menu** (`_components/accessibility/` in the template): Theme (light or dark), Remove Font Style, and Font Size (four steps), with Reset. **Not built here yet.** It adds a visible button, and this site's dark theme is written as `prefers-color-scheme` media queries in every CSS module, so a menu choice that beats the system needs each of them reworked (the template's `:root[data-theme]` pattern). Its placement and look are Rich's call.
-- **The contact form through the CMS** (`docs/cms/contact.md`): **not yet.** Both forms still use EmailJS (Tech Stack Summary). Moving them means a `sendContactMessage` server action, a honeypot, the CMS's limits checked in the browser and on the server, and the quote form's service, breed and weight sent as `extras`; then EmailJS and its four `NEXT_PUBLIC_EMAILJS_*` vars are removed. The site owners' emails will then come from the CMS, formatted by it, rather than from the EmailJS templates.
+- **The accessibility menu** (`_components/accessibility/` in the template): Theme (light or dark), Remove Font Style, and Font Size (four steps), with Reset. **Not built here yet.** It adds a visible button, and this site's dark theme is written as `prefers-color-scheme` media queries in every CSS module, so a menu choice that beats the system needs each of them reworked (the template's `:root[data-theme]` pattern). Its placement and look are Rich's call. A nice-to-have for this site.
+- **The contact form through the CMS** (`docs/cms/contact.md`): **not yet.** Both forms still use EmailJS (Tech Stack Summary). Moving them means a `sendContactMessage` server action, a honeypot, the CMS's limits checked in the browser and on the server, and the quote form's service, breed and weight sent as `extras`; then EmailJS and its four `NEXT_PUBLIC_EMAILJS_*` vars are removed. The site owners' emails will then come from the CMS through Resend, formatted by it, rather than from the EmailJS templates. Rich tells the client about the move when that PR merges.
 
 ## Anti-Patterns to Avoid
 
@@ -177,7 +177,7 @@ CMS images use the `src`, `width`, `height` and `altText` the CMS sends (`alt={a
 Data the site uses that isn't CMS content (a list of its own photos, for example) lives in `_data/`.
 
 **Every page has metadata:**
-Each page exports metadata with at least a title and description, since search is the reason the site is static. Today only the root layout does, so every page shares its title; per-page titles are a decision for Rich, since they change what shows in the browser tab and in search.
+Each page exports metadata with at least a title and description, since search is the reason the site is static. The root layout sets the home page's title and a template, so a page's `title` shows as "<title> | Good Boys Dog Grooming". Their wording is Rich's call, since it shows in the browser tab and in search.
 
 **Saving notes:**
 When Rich asks to save or remember something, write it into the most fitting project md file (`CLAUDE.md`, `docs/site.md` or `README.md`, never `docs/cms/`), not only into private memory, so it survives a context clear. In plan mode, where only the plan file can be edited, put the doc edit in the plan.
@@ -296,14 +296,21 @@ When Rich says to commit, first update Progress below to describe the state afte
 - Dead code removed: the commented-out intake form and service menu, the unused `serviceMenu` and `serviceMenuTwo` data, unused state in `ScrollToContent`, unused CSS classes, rules and variables, and repeated or overridden declarations. The brand colors are now variables everywhere (`--gbRed`, `--gbBlue`, `--gbCream`, `--gbDarkCard` and the others in `globals.css`).
 - Checked against production: full-page screenshots of every page at 390, 1024, 1440 and 1920px, light and dark, plus the mobile menu, both forms' errors, the breed picker and the success modal, all pixel-identical to `main` except the contact form's email error, which now reads "Please enter a valid email address".
 
+`markup-fixes` branch:
+
+- The ten links styled as buttons wrapped a `<button>` (invalid HTML, two tab stops each). The text is now a `span.gbButton`, styled like `button` in `globals.css`, pixel-identical to production, hover included.
+- Per-page titles and descriptions on `/services`, `/faq`, `/about`, `/staff` and `/contact_us`, through a title template in `layout.js`. The home page's title and description are unchanged.
+- The CMS media folder is filled in (`goodboysdoggrooming`).
+- Onboarding path B step 4 is finished (`docs/site.md` → Onboarding status): the repo moved to `rmarafioti/good_boys_website`, and the production URL (`https://www.gbgrooming.com`) and the Vercel project (`good-boys-website`, team `rmarafiotis-projects`) are recorded, so no marker is left to fill.
+
 Next, each its own task:
 
-1. **Onboard to `client-kit`** (backend `docs/deploy.md` → Onboarding, path B): the `3dwd-sync` App on this repo, the repo in `client-kit`'s `clients.json`, the ruleset requiring `cms` and `check`, auto-merge and the Vercel Ignored Build Step. See `docs/site.md` → Onboarding status.
-2. **Fill the markers:** the production URL and the CMS media folder (`grep -rn --exclude-dir=node_modules --exclude-dir=cms 'FILL:' .`).
-3. **Forms through the CMS** (Standard on every site).
-4. **The accessibility menu** (Standard on every site), once Rich decides its look.
-5. **Abilities**, once the site owner creates content in the portal and Rich decides where it goes: build its `getX()`, rendering and tests from its doc in `docs/cms/`, and record it in `docs/site.md`.
-6. **Decisions for Rich** (they change the look or the markup): `<button>` inside `<a>`/`<Link>` (invalid HTML, two tab stops per button), per-page titles and descriptions, `rel` on the external links, and the unused files in `public/`.
+1. **Finish onboarding to `client-kit`** (`docs/site.md` → Onboarding status, steps 0, 5 and 6). Rich adds this repo to the `claude-code-3dwd` token's repositories, so `gh` can open pull requests here. Rich sets up the repo's auto-merge, head-branch deletion and `main` ruleset (requiring `cms` and `check`), plus the Vercel Ignored Build Step and the `HEADLESS_CMS_*` env vars. Then the backend session sets `autoMerge: true`.
+2. **The static image folder:** the client's folder in `do4shdwcc`, which Rich is asking the client for, to narrow its remotePattern.
+3. **Forms through the CMS** (Standard on every site): both forms onto the contact route (Resend). Rich tells the client on merge.
+4. **Abilities**, once the site owner creates content in the portal and Rich decides where it goes: build its `getX()`, rendering and tests from its doc in `docs/cms/`, and record it in `docs/site.md`.
+5. **The accessibility menu** (Standard on every site): a nice-to-have, once Rich decides its look.
+6. **Decisions for Rich:** `rel` on the external links, and the unused files in `public/`.
 
 ## Plan Authoring
 
