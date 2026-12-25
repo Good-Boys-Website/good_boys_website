@@ -3,9 +3,10 @@
 // the mobile menu. Once the page is scrolled past 15% of the window's height the desktop bar rolls
 // up (shorter, with a smaller logo) to leave more of the page in view, and says so in data-compact
 // (the accessibility menu follows it); the phone bar keeps one size. Each logo is a
-// ResponsiveThemeImage, showing its light or dark version to match the theme. The mobile menu
-// closes on a link or logo click (the current page's included), on
-// Escape (focus returns to the hamburger), on a tap outside the bar, and on every navigation.
+// ResponsiveThemeImage, showing its light or dark version to match the theme; on the home page a
+// logo scrolls back to the top. The mobile menu closes on a link or logo click (the current
+// page's included), on Escape (focus returns to the hamburger), on a tap outside the bar, and on
+// every navigation.
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -76,6 +77,21 @@ export default function Navbar() {
   function closeMenu() {
     setIsMenuOpen(false);
   }
+  // A logo is a link home. On the home page itself it scrolls back to the top instead, smoothly
+  // unless the visitor asks for less motion (a link to the current page does nothing on its own).
+  function handleLogoClick(event) {
+    closeMenu();
+    if (pathname !== "/") return;
+
+    event.preventDefault();
+    const prefersLessMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersLessMotion ? "auto" : "smooth",
+    });
+  }
 
   return (
     <header
@@ -84,10 +100,14 @@ export default function Navbar() {
       // The roll-up as a plain attribute too, so the accessibility menu's CSS can follow the bar.
       data-compact={isCompact || undefined}
     >
-      <nav className={`${styles.nav} fade-in`} aria-label="Main">
+      <nav className={styles.nav} aria-label="Main">
         <div className={styles.navLogoContainer}>
-          <Link href="/" aria-label="Go to homepage">
-            <ResponsiveThemeImage photoData={logo} className={styles.navLogo} />
+          <Link href="/" aria-label="Go to homepage" onClick={handleLogoClick}>
+            <ResponsiveThemeImage
+              photoData={logo}
+              className={styles.navLogo}
+              sizes="300px"
+            />
           </Link>
         </div>
         {NAV_LINKS.map((link) => (
@@ -100,11 +120,12 @@ export default function Navbar() {
         </Link>
       </nav>
 
-      <nav className={`${styles.mobileNav} fade-in`} aria-label="Main">
-        <Link href="/" aria-label="Go to homepage" onClick={closeMenu}>
+      <nav className={styles.mobileNav} aria-label="Main">
+        <Link href="/" aria-label="Go to homepage" onClick={handleLogoClick}>
           <ResponsiveThemeImage
             photoData={logo}
             className={styles.navLogoMobile}
+            sizes="180px"
           />
         </Link>
 

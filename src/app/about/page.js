@@ -4,6 +4,7 @@
 import Link from "next/link";
 
 import RevealImage from "@/app/_components/RevealImage";
+import { PHONE_SIZES } from "@/app/_data/photos";
 
 import styles from "@/app/_styling/about.module.css";
 
@@ -15,7 +16,7 @@ export const metadata = {
 
 export default function About() {
   return (
-    <main className="fade-in">
+    <main>
       <section className={styles.row}>
         <div className={styles.copy}>
           <h1 className={styles.header}>Meet Nick & Arthur</h1>
@@ -23,6 +24,7 @@ export default function About() {
 
           <RevealImage
             className={`roundedPhoto ${styles.photoMobile}`}
+            sizes={PHONE_SIZES}
             visibleClassName={styles.visibleMobile}
             src="https://res.cloudinary.com/do4shdwcc/image/upload/v1747398710/gb_owners_c_crop_w_1400_h_1800_jxvarn.jpg"
             alt="Nick and Arthur with their two poodles in front of a Christmas tree"
@@ -53,6 +55,7 @@ export default function About() {
 
           <RevealImage
             className={`roundedPhoto ${styles.photoMobile}`}
+            sizes={PHONE_SIZES}
             visibleClassName={styles.visibleMobile}
             src="https://res.cloudinary.com/do4shdwcc/image/upload/v1744681698/IMG_5455_gamb5j.jpg"
             alt="Nick and Arthur's two poodles in matching sweaters by the Christmas tree"
@@ -62,6 +65,7 @@ export default function About() {
         </div>
         <RevealImage
           className={styles.photo}
+          sizes="500px"
           visibleClassName={styles.visible}
           src="https://res.cloudinary.com/do4shdwcc/image/upload/v1747398710/gb_owners_c_crop_w_1400_h_1800_jxvarn.jpg"
           alt="Nick and Arthur with their two poodles in front of a Christmas tree"
@@ -95,6 +99,7 @@ export default function About() {
         </div>
         <RevealImage
           className={styles.photo}
+          sizes="500px"
           visibleClassName={styles.visible}
           src="https://res.cloudinary.com/do4shdwcc/image/upload/v1744681698/IMG_5455_gamb5j.jpg"
           alt="Nick and Arthur's two poodles in matching sweaters by the Christmas tree"

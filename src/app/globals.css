@@ -266,19 +266,6 @@ span:where(.gbButton) {
   }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.fade-in {
-  animation: fadeIn 1s ease-in-out;
-}
-
 /* For visitors who ask for less motion: no fades, slides or smooth scrolling anywhere. The
    fade-in-on-scroll elements (RevealSection, RevealImage, FaqCard) show at once. */
 @media (prefers-reduced-motion: reduce) {

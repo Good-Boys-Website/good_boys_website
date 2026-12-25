@@ -5,7 +5,7 @@ import Image from "next/image";
 import BookingButtons from "@/app/_components/BookingButtons";
 import PhotoBanner from "@/app/_components/PhotoBanner";
 import RevealSection from "@/app/_components/RevealSection";
-import { servicesBanner } from "@/app/_data/photos";
+import { photoSizes, servicesBanner } from "@/app/_data/photos";
 
 import styles from "@/app/_styling/services.module.css";
 
@@ -17,7 +17,7 @@ export const metadata = {
 
 export default function Services() {
   return (
-    <main className="fade-in">
+    <main>
       <section>
         <PhotoBanner
           image={servicesBanner}
@@ -137,6 +137,7 @@ export default function Services() {
           <article>
             <Image
               className={`roundedPhoto ${styles.promoPhoto}`}
+              sizes={photoSizes(636)}
               alt="A freshly groomed Yorkshire Terrier in a patterned bandana on the grooming table"
               src="https://res.cloudinary.com/do4shdwcc/image/upload/v1747399674/small_dog_groom_c_crop_ar_1_1_n5br6k.jpg"
               width={3024}
@@ -158,6 +159,7 @@ export default function Services() {
             <article>
               <Image
                 className={`roundedPhoto ${styles.promoPhoto}`}
+                sizes={photoSizes(636)}
                 alt="Re-fur your friends: the Good Boys referral program"
                 src="https://res.cloudinary.com/do4shdwcc/image/upload/v1747400081/client_referral_program_kfp5pd.jpg"
                 width={1074}
@@ -181,6 +183,7 @@ export default function Services() {
             <article>
               <Image
                 className={`roundedPhoto ${styles.promoPhoto}`}
+                sizes={photoSizes(636)}
                 alt="A poodle with a black spider-web design dyed into its coat"
                 src="https://res.cloudinary.com/do4shdwcc/image/upload/v1747400025/poodle_dog_groom_dye_c_crop_ar_16_9_1_h9jhlz.jpg"
                 width={3024}

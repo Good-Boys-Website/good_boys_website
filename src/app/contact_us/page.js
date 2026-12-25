@@ -24,7 +24,7 @@ export const metadata = {
 
 export default function ContactUs() {
   return (
-    <main className="fade-in">
+    <main>
       <section>
         <PhotoBanner
           image={contactBanner}

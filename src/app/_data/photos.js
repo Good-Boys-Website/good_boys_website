@@ -10,7 +10,13 @@ export const MOBILE_QUERY = "(max-width: 1300px)";
 // window, and every phone photo inside the 1rem margins.
 const COLUMN_SIZES = "min(calc(100vw - 8rem), 1600px)";
 const FULL_WIDTH_SIZES = "100vw";
-const PHONE_SIZES = "calc(100vw - 2rem)";
+export const PHONE_SIZES = "calc(100vw - 2rem)";
+
+// `sizes` for a single image shown `desktopWidth` px wide on desktop and across the page margins
+// on phones, so a phone never downloads the desktop file (or a 3840px one).
+export function photoSizes(desktopWidth) {
+  return `${MOBILE_QUERY} ${PHONE_SIZES}, ${desktopWidth}px`;
+}
 
 // The navbar logo. The file is square with space around the artwork; the navbar crops it.
 export const logo = {

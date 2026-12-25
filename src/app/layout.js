@@ -15,24 +15,24 @@ import "./globals.css";
 // "InstrumentSans": font family names match without regard to case, so renaming either variable
 // breaks every font on the site.
 const introRust = localFont({
-  src: "./_fonts/IntroRust-Base.otf",
+  src: "./_fonts/IntroRust-Base.woff2",
   variable: "--font-intro-rust",
 });
 
 const instrumentSans = localFont({
   src: [
     {
-      path: "./_fonts/InstrumentSans.ttf",
+      path: "./_fonts/InstrumentSans.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "./_fonts/InstrumentSans.ttf",
+      path: "./_fonts/InstrumentSans.woff2",
       weight: "600",
       style: "normal",
     },
     {
-      path: "./_fonts/InstrumentSans.ttf",
+      path: "./_fonts/InstrumentSans.woff2",
       weight: "800",
       style: "normal",
     },
@@ -65,9 +65,9 @@ export default function RootLayout({ children }) {
         <script src="/applyAccessSettings.js" />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
