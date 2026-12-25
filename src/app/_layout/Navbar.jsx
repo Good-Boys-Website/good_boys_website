@@ -1,25 +1,30 @@
-// The site's navigation: the desktop bar (links either side of the logo), and on smaller screens
-// a logo with a hamburger that opens the mobile menu. Each logo has a light and a dark version,
-// swapped by the CSS on the system's color scheme. The mobile menu closes on every navigation.
+// The site's navigation, fixed to the top of the window: the desktop bar (the logo at the left,
+// then the links and Book here), and on smaller screens a logo with a hamburger button that opens
+// the mobile menu. Once the page is scrolled past 15% of the window's height the desktop bar rolls
+// up (shorter, with a smaller logo) to leave more of the page in view, and says so in data-compact
+// (the accessibility menu follows it); the phone bar keeps one size. Each logo is a
+// ResponsiveThemeImage, showing its light or dark version to match the theme. The mobile menu
+// closes on a link or logo click (the current page's included), on
+// Escape (focus returns to the hamburger), on a tap outside the bar, and on every navigation.
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import ResponsiveThemeImage from "@/app/_components/ResponsiveThemeImage";
+import { logo } from "@/app/_data/photos";
+import { useScrolledPast } from "@/app/_hooks/useScrolledPast";
+
 import styles from "@/app/_styling/navbar.module.css";
 
-const LOGO_SRC =
-  "https://res.cloudinary.com/do4shdwcc/image/upload/v1743860689/Logo_Extraction_4_kfuxzj.png";
-const LOGO_DARK_SRC =
-  "https://res.cloudinary.com/do4shdwcc/image/upload/v1746153393/GB_Logo_-_Dark_Mode_3_uhzref.png";
-const LOGO_ALT = "Good Boys Premium Dog Grooming";
-const LOGO_SIZE = 1563;
+// How far down, as a fraction of the window's height, the bar rolls up.
+const ROLL_UP_AT = 0.15;
 
-const MOBILE_LINKS = [
+// The pages in both navs, in order.
+const NAV_LINKS = [
   { href: "/services", label: "SERVICES" },
-  { href: "/faq", label: "FAQs" },
+  { href: "/faq", label: "FAQ" },
   { href: "/about", label: "ABOUT" },
   { href: "/staff", label: "STAFF" },
   { href: "/contact_us", label: "CONTACT US" },
@@ -27,124 +32,119 @@ const MOBILE_LINKS = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const isCompact = useScrolledPast(ROLL_UP_AT);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   // The page the menu was last opened or closed on. When the path changes the menu closes,
   // during the render rather than in an effect, so it never shows open on the new page.
   const [menuPathname, setMenuPathname] = useState(pathname);
+  const headerRef = useRef(null);
+  const hamburgerRef = useRef(null);
 
   if (pathname !== menuPathname) {
     setMenuPathname(pathname);
     setIsMenuOpen(false);
   }
 
+  // While the menu is open, Escape closes it and returns focus to the hamburger, and a tap or
+  // click anywhere outside the bar closes it.
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    function handleKeyDown(event) {
+      if (event.key !== "Escape") return;
+      setIsMenuOpen(false);
+      hamburgerRef.current?.focus();
+    }
+
+    function handlePointerDown(event) {
+      if (headerRef.current?.contains(event.target)) return;
+      setIsMenuOpen(false);
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [isMenuOpen]);
+
   function toggleMenu() {
     setIsMenuOpen((isOpen) => !isOpen);
   }
 
-  function handleMenuKeyDown(event) {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    toggleMenu();
+  function closeMenu() {
+    setIsMenuOpen(false);
   }
 
   return (
-    <>
-      <nav className={`${styles.nav} fade-in`}>
-        <Link href="/services">
-          <p className={styles.link}>SERVICES</p>
-        </Link>
-        <Link href="/faq">
-          <p className={styles.link}>FAQ</p>
-        </Link>
-        <Link href="/about">
-          <p className={styles.link}>ABOUT</p>
-        </Link>
+    <header
+      ref={headerRef}
+      className={`${styles.header} ${isCompact ? styles.compact : ""} ${isMenuOpen ? styles.menuOpen : ""}`}
+      // The roll-up as a plain attribute too, so the accessibility menu's CSS can follow the bar.
+      data-compact={isCompact || undefined}
+    >
+      <nav className={`${styles.nav} fade-in`} aria-label="Main">
         <div className={styles.navLogoContainer}>
           <Link href="/" aria-label="Go to homepage">
-            <Image
-              className={styles.navLogo}
-              src={LOGO_SRC}
-              alt={LOGO_ALT}
-              width={LOGO_SIZE}
-              height={LOGO_SIZE}
-              priority
-            />
-          </Link>
-          <Link href="/" aria-label="Go to homepage">
-            <Image
-              className={styles.navLogoDark}
-              src={LOGO_DARK_SRC}
-              alt={LOGO_ALT}
-              width={LOGO_SIZE}
-              height={LOGO_SIZE}
-              loading="lazy"
-            />
+            <ResponsiveThemeImage photoData={logo} className={styles.navLogo} />
           </Link>
         </div>
-        <Link href="/staff">
-          <p className={styles.link}>STAFF</p>
-        </Link>
-        <Link href="/contact_us">
-          <p className={styles.link}>CONTACT US</p>
-        </Link>
+        {NAV_LINKS.map((link) => (
+          <Link key={link.href} href={link.href}>
+            <p className={styles.link}>{link.label}</p>
+          </Link>
+        ))}
         <Link href="/services">
           <span className={`gbButton ${styles.buttonText}`}>BOOK HERE</span>
         </Link>
       </nav>
 
-      <nav className={`${styles.mobileNav} fade-in`}>
-        <Link href="/" aria-label="Go to homepage">
-          <Image
+      <nav className={`${styles.mobileNav} fade-in`} aria-label="Main">
+        <Link href="/" aria-label="Go to homepage" onClick={closeMenu}>
+          <ResponsiveThemeImage
+            photoData={logo}
             className={styles.navLogoMobile}
-            src={LOGO_SRC}
-            alt={LOGO_ALT}
-            width={LOGO_SIZE}
-            height={LOGO_SIZE}
-          />
-        </Link>
-        <Link href="/" aria-label="Go to homepage">
-          <Image
-            className={styles.navLogoMobileDark}
-            src={LOGO_DARK_SRC}
-            alt={LOGO_ALT}
-            width={LOGO_SIZE}
-            height={LOGO_SIZE}
-            loading="lazy"
           />
         </Link>
 
-        {/* The hamburger: a div styled by its id, made a keyboard-usable button with its role. */}
-        <div
+        {/* The hamburger, styled by its id. */}
+        <button
+          ref={hamburgerRef}
+          type="button"
           id={styles.hamMenuContainer}
-          role="button"
-          tabIndex={0}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-menu"
           onClick={toggleMenu}
-          onKeyDown={handleMenuKeyDown}
         >
-          <div
+          <span
             className={`${styles.menuButtonBurger} ${
               isMenuOpen ? styles.open : ""
             }`}
-          ></div>
+          ></span>
+        </button>
+
+        {/* The menu's panel, sliding down from under the bar when opened (navbar.module.css),
+            as legacyTattoo's does. */}
+        <div
+          className={`${styles.menuPanel} ${isMenuOpen ? styles.menuPanelOpen : ""}`}
+        >
+          <ul id="mobile-menu" className={styles.menu}>
+            {NAV_LINKS.map((link) => (
+              <li key={link.href} className={styles.navItem}>
+                <Link
+                  className={`${styles.link} ${styles.menuLink}`}
+                  href={link.href}
+                  onClick={closeMenu}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </nav>
-
-      <menu
-        id="mobile-menu"
-        className={`${styles.menu} ${isMenuOpen ? styles.active : ""}`}
-        aria-label="Mobile Navigation"
-      >
-        {MOBILE_LINKS.map((link) => (
-          <div key={link.href} className={styles.navItem}>
-            <Link className={styles.navContainer} href={link.href}>
-              <h4 className={styles.link}>{link.label}</h4>
-            </Link>
-          </div>
-        ))}
-      </menu>
-    </>
+    </header>
   );
 }

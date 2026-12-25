@@ -1,0 +1,79 @@
+/* The photo banner that opens Services and Contact Us (_components/PhotoBanner.jsx). */
+.banner {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* The desktop photo spans the window. Past --bannerMaxHeight it is capped and crops from the top,
+   keeping the bottom of the photo in view. (.banner .photo: above ResponsiveImage's own width.) */
+.banner .photo {
+  max-height: var(--bannerMaxHeight);
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* Darkened on desktop, where the white title sits over the photo: Contact Us's photo needs more
+   than Services', which has more contrast to begin with. */
+@media (min-width: 1301px) {
+  .dimStrong {
+    filter: contrast(60%);
+  }
+  .dimLight {
+    filter: contrast(85%);
+  }
+}
+
+/* The title and subtitle, centered over the desktop photo. */
+.copy {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  text-align: center;
+  justify-content: center;
+  align-self: center;
+  line-height: 0.8;
+}
+
+.title,
+.subtitle {
+  color: white;
+}
+
+.subtitle {
+  font-size: var(--subheaderText);
+}
+
+.subtitleSpaced {
+  margin-top: 2rem;
+}
+
+@media (max-width: 1300px) {
+  /* The title and subtitle first, then the photo. */
+  .banner {
+    flex-direction: column-reverse;
+  }
+  /* Inside the page margins and rounded, like the home page's hero photo on phones. */
+  .banner .photo {
+    width: calc(100% - 2 * var(--sideMargin));
+    margin-inline: var(--sideMargin);
+    border-radius: 8px;
+  }
+  .copy {
+    position: inherit;
+    line-height: 1.5;
+  }
+  /* The banner spans the window, so its copy sets its own page margin. */
+  .title,
+  .subtitle {
+    color: light-dark(var(--gbBlue), var(--foreground));
+    text-align: start;
+    margin: 0 var(--sideMargin) var(--headingGap) var(--sideMargin);
+  }
+  .subtitle {
+    color: light-dark(var(--gbGrayText), var(--darkModeGray));
+  }
+  .subtitleSpaced {
+    margin-top: 0;
+  }
+}

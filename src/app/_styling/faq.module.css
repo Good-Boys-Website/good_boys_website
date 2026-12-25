@@ -1,45 +1,22 @@
-.page {
-  font-family: "InstrumentSans", Arial, sans-serif;
-  color: var(--gbBlue);
-  display: flex;
-  flex-direction: column;
-  margin: 0rem 4rem 0rem 4rem;
-  min-height: 100vh;
-  line-height: 1.5;
-}
-
 .header {
-  font-size: 68px;
-  padding-top: 2rem;
-  margin-bottom: 2rem;
-  line-height: 1.5;
-  width: 900px;
+  margin-bottom: var(--headingGap);
+  max-width: 900px;
 }
 
 .subheader {
-  color: var(--gbGrayText);
-  font-size: 26px;
+  color: light-dark(var(--gbGrayText), var(--darkModeGray));
+  font-size: var(--subheaderText);
   font-weight: 600;
 }
 
 .faqPhoto {
-  width: 100%;
-  height: auto;
-  margin-top: 4rem;
+  margin-top: var(--headingGap);
   border-radius: 20px;
-}
-
-.faqPhotoMobile {
-  display: none;
-}
-
-.faqSection {
-  padding-top: 6rem;
 }
 
 .faq {
   display: flex;
-  justify-content: space-evenly;
+  justify-content: space-between;
 }
 
 .question,
@@ -48,13 +25,23 @@
   margin-bottom: 4rem;
 }
 
+/* The space under the last card is the section gap, set by main. */
+.faq:last-child .question,
+.faq:last-child .answer {
+  margin-bottom: 0;
+}
+
+/* A question is its answer's heading (an h2), kept at this size so a long one stays easy to read
+   on a phone. */
 .question {
-  font-size: 20px;
+  font-size: calc(20px * var(--textScale));
+  font-weight: bold;
   align-self: center;
 }
 
 .answer {
-  color: var(--foreground);
+  color: light-dark(var(--foreground), var(--darkModeGray));
+  font-size: var(--bodyText);
   font-weight: normal;
   padding: 1rem;
   opacity: 0;
@@ -65,9 +52,11 @@
   pointer-events: none;
 }
 
-.answer:hover {
-  background-color: var(--gbGrayButton);
-  border-radius: 8px;
+@media (hover: hover) {
+  .answer:hover {
+    background-color: light-dark(var(--gbGrayButton), var(--gbDarkCard));
+    border-radius: 8px;
+  }
 }
 
 .visible {
@@ -83,101 +72,43 @@
   border-right: 1px solid var(--foreground);
 }
 
+/* Book A Spa Day sits at the left page margin, like every other button under its copy. */
 .buttonSection {
   display: flex;
-  justify-content: center;
-  padding: 4rem 0rem 12rem 0rem;
-}
-
-.button {
-  width: 460px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .page {
-    color: var(--foreground);
-  }
-
-  .subheader,
-  .answer {
-    color: var(--darkModeGray);
-  }
-  .answer:hover {
-    background-color: var(--gbDarkCard);
-  }
 }
 
 /* mobile styling */
 @media (max-width: 1300px) {
-  .page {
-    margin: 0rem;
-  }
   .question,
   .answer,
   .buttonLink,
   .button {
     width: 100%;
   }
-  .header,
-  .subheader {
-    width: 90%;
-  }
-  .header {
-    font-size: 48px;
-    margin: 0rem 1rem 2rem 1rem;
-  }
-  .subheader {
-    margin: 0rem 1rem 0rem 1rem;
-  }
+  /* Rounded like every phone photo. */
   .faqPhoto {
-    display: none;
-  }
-  .faqPhotoMobile {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-top: 4rem;
+    border-radius: 8px;
   }
   .divider {
     display: none;
   }
-  .faqSection {
-    padding-top: 4rem;
-    margin: 0rem 1rem 0rem 1rem;
-  }
   .faq {
     flex-direction: column;
   }
+  /* Stacked, the question is its answer's heading: the heading gap sits between them. */
   .question {
     padding-top: 2rem;
-    border-top: 1px solid var(--foreground);
+    border-top: 1px solid light-dark(var(--foreground), var(--darkModeGray));
+    margin-bottom: var(--headingGap);
   }
-  .faq:first-child {
-    .question {
-      border-top: none;
-      padding-top: 0rem;
-    }
+  .faq:first-child .question {
+    border-top: none;
+    padding-top: 0rem;
   }
   .answer:hover {
     background-color: var(--background);
   }
   .answer {
     padding: 0rem;
-  }
-  .buttonSection {
-    margin: 0rem 1rem 0rem 1rem;
-  }
-  .button {
-    color: var(--background);
-    background-color: var(--gbBlue);
-  }
-  @media (prefers-color-scheme: dark) {
-    .question {
-      border-top: 1px solid var(--darkModeGray);
-    }
-    .button {
-      color: var(--foreground);
-      background-color: var(--gbRed);
-    }
   }
 }

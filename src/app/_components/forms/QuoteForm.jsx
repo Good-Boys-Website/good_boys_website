@@ -53,14 +53,11 @@ export default function QuoteForm() {
 
   return (
     <section className={styles.formContainer} id="quoteform">
-      <h2 className={styles.formHeader}>Get a custom quote for your dog.</h2>
-      <form
-        className={styles.form}
-        ref={formRef}
-        onSubmit={handleSubmit}
-        encType="multipart/form-data"
-        method="post"
-      >
+      {/* Focusable from script only: QuoteButton moves focus here after scrolling. */}
+      <h2 id="quoteform-heading" className={styles.formHeader} tabIndex={-1}>
+        Get a custom quote for your dog.
+      </h2>
+      <form className={styles.form} ref={formRef} onSubmit={handleSubmit}>
         <label className={styles.formLabel} htmlFor="quote-name">
           Full Name*
         </label>

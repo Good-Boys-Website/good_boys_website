@@ -7,17 +7,17 @@ import styles from "@/app/_styling/staff.module.css";
 
 function StaffCard({ name, position, photo }) {
   return (
-    <li data-scroll-section className={styles.staffCard}>
+    <li className={styles.staffCard}>
       <Image
         className={styles.staffPhoto}
         src={photo}
-        alt="Photo of a Good Boys Dog Grooming staff member"
+        alt={`Photo of ${name}`}
         width={2082}
         height={2777}
         priority
       />
       <div className={styles.info}>
-        <p className={styles.name}>{name}</p>
+        <h2 className={styles.name}>{name}</h2>
         <p className={styles.position}>{position}</p>
       </div>
     </li>
@@ -32,8 +32,8 @@ export const metadata = {
 
 export default function Staff() {
   return (
-    <main className={`${styles.page} fade-in`}>
-      <article>
+    <main className="fade-in">
+      <section>
         <h1 className={styles.header}>Meet our staff</h1>
         <p className={styles.subheader}>Get to know the Good Boys crew.</p>
         <ul className={styles.staffSection}>
@@ -46,7 +46,7 @@ export default function Staff() {
             />
           ))}
         </ul>
-      </article>
+      </section>
     </main>
   );
 }

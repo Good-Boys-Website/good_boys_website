@@ -45,28 +45,35 @@ root
 │   │   └── helpers.js            *mockFetch (the only fake network)
 │   └── app/
 │       ├── _components/
+│       │   ├── accessibility/    *AccessMenu.jsx (the accessibility menu and its icon) and Toggle.jsx (its on/off switch)
 │       │   ├── forms/            *QuoteForm.jsx and DogBreedSelect.jsx (home page), ContactForm.jsx (/contact_us), MessageSentModal.jsx (both)
+│       │   ├── BookingButtons.jsx *Book now and I'm a new client (MoeGo), home page and Services
+│       │   ├── CurrentYear.jsx   *the footer's copyright year, kept current in the browser
 │       │   ├── FaqCard.jsx       *one question and answer, fading in on scroll
-│       │   ├── QuoteButton.jsx   *home page: scrolls to the quote form
+│       │   ├── PhotoBanner.jsx   *the photo banner that opens Services and Contact Us
+│       │   ├── QuoteButton.jsx   *home page: scrolls to the quote form and focuses its heading
+│       │   ├── ResponsiveImage.jsx *from the scaffold: one photo, desktop and phone sources in a <picture>
+│       │   ├── ResponsiveThemeImage.jsx *from the scaffold: the logo, light and dark sources, one shown
 │       │   ├── RevealImage.jsx   *an image that fades in on scroll (About)
-│       │   ├── RevealSection.jsx *a section that fades in on scroll (Services)
-│       │   └── ScrollToContent.jsx *home page: the floating next-section arrow (desktop)
+│       │   └── RevealSection.jsx *a section that fades in on scroll (Services)
 │       ├── _data/
-│       │   └── data.js           *the site's own data: quote form options, reviews, FAQs, staff, the mascot
+│       │   ├── data.js           *the site's own data: the MoeGo links, quote form options, reviews, FAQs, staff, the mascot
+│       │   └── photos.js         *the logo and the desktop/phone photo pairs, for the two image components
 │       ├── _fonts/               *IntroRust-Base.otf and InstrumentSans.ttf
-│       ├── _hooks/               *client-only UI hooks: useEmailForm (EmailJS), useVisibility
+│       ├── _hooks/               *client-only UI hooks: useAccessSettings (the menu's settings), useEmailForm (EmailJS), useScrolledPast (the navbar's roll-up), useVisibility
 │       ├── _layout/              *Navbar.jsx and Footer.jsx
 │       ├── _lib/
+│       │   ├── accessSettings.js *the accessibility menu's settings: read, apply to <html>, save, clear
 │       │   └── cmsFetch.js       *the only place the CMS API is called (server-only)
 │       ├── _styling/             *all module.css files, one per page or component
 │       ├── api/
 │       │   └── revalidate/
 │       │       └── route.js      *POST only: checks the webhook secret, expires the "cms" tag
 │       ├── about/ contact_us/ faq/ services/ staff/  *one page.js each
-│       ├── globals.css           *the reset, the brand colors, the dark (system) theme, base element styles
-│       ├── layout.js             *root layout (fonts, Google Analytics, Navbar, Footer, site-wide metadata)
+│       ├── globals.css           *the reset, the brand colors, light-dark() theme, fonts and type scale (with the menu's settings), base element styles
+│       ├── layout.js             *root layout (fonts, the saved settings' script, Google Analytics, Navbar, Footer, AccessMenu, site-wide metadata)
 │       └── page.js               *home page
-├── public/                       *unused create-next-app files (the site's images are on Cloudinary)
+├── public/                       *applyAccessSettings.js (the menu's saved settings, applied before the first paint), plus unused create-next-app files (the site's images are on Cloudinary)
 ├── docs/
 │   ├── cms/                      *synced unchanged from client-kit, never edited here
 │   └── site.md                   *this site's details, the abilities it uses, its quirks
@@ -111,10 +118,10 @@ Kept from the template:
 
 ## Standard on every site
 
-These are part of every 3D Web Dev client website. They are restyled per site but never removed without Rich saying so. This site doesn't have them yet; each is its own task, since both change what visitors see. Rich decided the accessibility menu is a nice-to-have here, done after the forms and the abilities:
+These are part of every 3D Web Dev client website. They are restyled per site but never removed without Rich saying so:
 
-- **The accessibility menu** (`_components/accessibility/` in the template): Theme (light or dark), Remove Font Style, and Font Size (four steps), with Reset. **Not built here yet.** It adds a visible button, and this site's dark theme is written as `prefers-color-scheme` media queries in every CSS module, so a menu choice that beats the system needs each of them reworked (the template's `:root[data-theme]` pattern). Its placement and look are Rich's call. A nice-to-have for this site.
-- **The contact form through the CMS** (`docs/cms/contact.md`): **not yet.** Both forms still use EmailJS (Tech Stack Summary). Moving them means a `sendContactMessage` server action, a honeypot, the CMS's limits checked in the browser and on the server, and the quote form's service, breed and weight sent as `extras`; then EmailJS and its four `NEXT_PUBLIC_EMAILJS_*` vars are removed. The site owners' emails will then come from the CMS through Resend, formatted by it, rather than from the EmailJS templates. Rich tells the client about the move when that PR merges.
+- **The accessibility menu** (`_components/accessibility/`): Dark Theme, Remove Font Style, and Font Size (four steps), with Reset. **Built here** (`site-polish`), as the pilot of a new pattern for the scaffold (frontend_scaffold issue #38): each colour written once with `light-dark()`, every setting a `data-` attribute on `<html>`, all of them remembered and applied before the first paint. `docs/site.md` → Quirks → Accessibility menu and Dark theme.
+- **The contact form through the CMS** (`docs/cms/contact.md`): **not yet**, on hold until Rich has spoken with the client (issue #112). Both forms still use EmailJS (Tech Stack Summary). Moving them means a `sendContactMessage` server action, a honeypot, the CMS's limits checked in the browser and on the server, and the quote form's service, breed and weight sent as `extras`; then EmailJS and its four `NEXT_PUBLIC_EMAILJS_*` vars are removed. The site owners' emails will then come from the CMS through Resend, formatted by it, rather than from the EmailJS templates. Rich tells the client about the move when that PR merges.
 
 ## Anti-Patterns to Avoid
 
@@ -123,6 +130,9 @@ These are part of every 3D Web Dev client website. They are restyled per site bu
 
 **Never expose a key or secret:**
 `HEADLESS_CMS_API_KEY`, `HEADLESS_CMS_WEBHOOK_SECRET` and `BUTTONDOWN_API_KEY` are server-only. Never prefix them with `NEXT_PUBLIC_`, never read them in a Client Component, never commit them, never log them or an Authorization header.
+
+**Never read a `.env` file:**
+Claude never opens, prints or searches `.env.local` or any other `.env*` file but `.env.example`. Rich fills in the real values; when a value matters, ask Rich, or read the name in `.env.example`.
 
 **Never fetch CMS data from the browser:**
 No `useEffect` or client-side hook that calls the CMS. `cmsFetch()` imports `server-only`, and only Server Components call the `getX()` functions. A browser fetch would expose the key and render the content after the page loads, which hurts SEO.
@@ -217,7 +227,7 @@ A review is read-only. It produces findings; it never edits code. Fixes are thei
 5. **Docs match code:** the architecture tree, `docs/site.md`, Progress, `README.md` and `.env.example` describe what is in the repo.
 6. **The integration still matches `docs/cms/`:** run the "Done when" list of `client-website.md` and of each ability doc this site uses against the code.
 7. **The Anti-Patterns still hold:** `cmsFetch` only, secrets server-only, no browser fetch or browser email, static pages, no HTML injection, no empty fields, no hardcoded content, no aesthetic styling.
-8. **Every state renders:** for CMS content, nothing returned, optional fields empty, and each content case its ability doc lists; for the contact form, a field missing, a bad email, a send failure and a success; for the quote form, a missing service, breed or weight; on a light and a dark system.
+8. **Every state renders:** for CMS content, nothing returned, optional fields empty, and each content case its ability doc lists; for the contact form, a field missing, a bad email, a send failure and a success; for the quote form, a missing service, breed or weight; on a light and a dark system, and with the accessibility menu's theme choice and largest text size.
 9. **Tooling is clean:** `npm test`, `npm run lint`, `npm run format` (no diff) and `npm run build` pass, with every page static, and the PR's CI (cms and check, which runs lint, the Prettier check, the tests and the build) is green.
 
 ### Output
@@ -234,6 +244,7 @@ The boundaries, where a mistake breaks the site silently or leaks a secret:
 
 - **`cmsFetch()`:** returns empty when `HEADLESS_CMS_API_URL` is unset, without calling fetch; sends `GET {url}{path}` with `Authorization: Bearer <key>`; passes `next: { tags: ["cms", tag], revalidate: 3600 }`; returns the unwrapped data; returns the `notFound` value on a `404` when one is given, and throws on a `404` when none is; throws on a non-2xx response (`401`, `429`, `500`).
 - **Each `getX()`:** one test of its wiring: the path, its tag and its empty value. (None yet: no ability is shown.)
+- **The accessibility menu's storage** (`_lib/accessSettings.js`): `readSavedSettings` returns the defaults for nothing saved, malformed JSON, invalid or missing settings, and a browser that blocks storage (even reading `localStorage` throws there); `saveSettings` and `clearSettings` never throw when it is blocked.
 - **The revalidate route:** `401` with the documented body for a missing header, a wrong secret, and an unset `HEADLESS_CMS_WEBHOOK_SECRET`; `200` and the cms tag expired for the right secret. For the unset-secret case, send a full `Bearer <secret>`, not `"Bearer "` with nothing after it: header values are trimmed, so it arrives as `"Bearer"` and fails on length alone, and the test would pass even with the guard deleted.
 - **`sendContactMessage()`**, once the forms move to the CMS: as `docs/cms/contact.md` → Done when and the scaffold's tests say.
 - **A bug that was fixed:** write the failing test first, then fix the code, so it can't come back.
@@ -258,9 +269,9 @@ Don't write a test for: static markup, styling, metadata, a constant, or Next.js
 
 ### Manual testing
 
-Rendering and the live loop are tested by hand, as the Testing sections of `docs/cms/client-website.md` and each ability doc describe: local rendering against the CMS backend on port 4000, a static `next build`, and a wrong-secret `401` on the deployed route. The CMS operator then runs the webhook and live-update tests from the backend repo. Before the CMS is wired up, the site still builds and renders with no CMS content, since `cmsFetch()` returns empty while `HEADLESS_CMS_API_URL` is unset.
+Rendering and the live loop are tested by hand, as the Testing sections of `docs/cms/client-website.md` and each ability doc describe: local rendering against the production CMS (`HEADLESS_CMS_API_URL=https://api.3dwebdev.com` in `.env.local`: the site owner creates content in the production portal, so that is where it is fetched and styled from; a local CMS is only the CMS operator's own connection test), a static `next build`, and a wrong-secret `401` on the deployed route. The CMS operator then runs the webhook and live-update tests from the backend repo. Before the CMS is wired up, the site still builds and renders with no CMS content, since `cmsFetch()` returns empty while `HEADLESS_CMS_API_URL` is unset.
 
-The quote form and the contact form are checked in the browser on every change to them: a real message arrives.
+The quote form and the contact form are checked in the browser on every change to them: a real message arrives. Since local runs use the production CMS, a test send reaches the real site owners: agree each one with Rich first.
 
 Content created in the CMS for testing belongs to the CMS database. List everything a test created so Rich can have the backend session delete it.
 
@@ -303,14 +314,33 @@ When Rich says to commit, first update Progress below to describe the state afte
 - The CMS media folder is filled in (`goodboysdoggrooming`).
 - Onboarding path B step 4 is finished (`docs/site.md` → Onboarding status): the repo moved to `rmarafioti/good_boys_website`, and the production URL (`https://www.gbgrooming.com`) and the Vercel project (`good-boys-website`, team `rmarafiotis-projects`) are recorded, so no marker is left to fill.
 
+`site-polish` branch (the restyle, the audit fixes, the scaffold image components and the accessibility menu; the forms moved to their own task):
+
+- One spacing system on every page (`docs/site.md` → Quirks → Spacing): side margins 4rem / 1rem, heading → content 1rem / 0.5rem, between sections 8rem / 4rem, with content in a centered 1600px column on wide screens. Two-column rows sit at the page margins, the footer and the mobile navbar use the same margins, and the footer switches to mobile at 1300px. The look changes on purpose; Rich reviews it against production.
+- One type scale (`--titleText`, `--sectionHeading`, `--bodyText`) and one button size (260px; the forms' Send buttons keep their full width), hover effects only on devices with a mouse, the CTA buttons inside the hero on the home page and Services, and the home page's photos and copy columns reworked with Rich.
+- The navbar is fixed, with a soft shadow (and a bottom border in the light theme), and the logo at the left. On desktop it rolls up once the page is scrolled past 15% of the window, with a smaller Book here button; the phone bar keeps one size, and its menu's links are left-aligned (`docs/site.md` → Quirks → Fixed navbar). A dark-mode bug that pushed the phone logo toward the middle is fixed. The floating next-section arrow (`ScrollToContent`) is gone.
+- One markup pattern on every page (`docs/site.md` → Quirks → Page markup): sections straight in `main`, one `h1` per page (the Services and Contact Us banner titles had been paragraphs, and Contact Us's section heading had been its `h1`), `h2` section headings, `h3` card titles. Checked element by element: nothing moved.
+- Further layout passes with Rich: the photo banners meet the navbar on desktop and stop growing at 810px, cropping from the top; every phone photo sits inside the page margins with rounded corners; page titles share the home hero's line spacing; About is two rows of copy beside its photo; the Services promo cards and the FAQ answers follow the type scale and spacing; the Contact Us map and hours keep 4rem apart.
+- The phone menu slides down from under the bar (as legacyTattoo's does; at once with reduced motion). The footer ends with "© year Good Boys Dog Grooming. Website by 3D Web Dev.", the link opening in a new tab. Its old social icons and page links, invisible in the light theme since the client's restyle, are removed.
+- Audit fixes (a read-only audit of `src/`, then Rich's decisions), checked element by element against the approved restyle: nothing moved apart from the changes listed here.
+  - Bugs: the hidden phone logo and hamburger were tab stops on desktop; the phone menu didn't close on a link to the current page, on Escape or on a tap outside; the breed list sat above the navbar; the Services cards had a fixed height their text could spill out of; the Staff names kept their desktop size on phones; the footer year was the build's.
+  - Accessibility: the hamburger is a `<button>`; the phone menu is a list inside its `nav`, and both navs are labeled; Staff names and FAQ questions are `h2` (the questions keep their 20px size); every photo has a descriptive alt; reduced motion turns off every fade, slide and smooth scroll (`globals.css`); the logo's focus ring is no longer clipped; Get A Custom Quote moves focus to the form's heading; every new-tab link has `rel="noopener"` (the 3D Web Dev credit too, so 3dwebdev.com's analytics still see the referral), and Yelp is `https`.
+  - One design system: `PhotoBanner`, `BookingButtons` and one `NAV_LINKS` list; in `globals.css` the pages' shared text styles on `main`, `.roundedPhoto`, `.blueOnPhones`, `--subheaderText`, `--cardShadow` and the merged `--darkModeGray`; the footer's buttons are `span.gbButton`.
+  - Visible on purpose: phone subheaders are 24px (like the banners'); Staff names are 32px and the cards 64px apart on phones; the Services banner is slightly darkened (`contrast(85%)`; Contact Us keeps 60%); the phone menu says FAQ, like the desktop bar and footer; the footer buttons have the other buttons' hover.
+  - The scaffold's image components, which the move to the template had missed: `ResponsiveThemeImage` for the navbar logos (ready for the accessibility menu's theme switch) and `ResponsiveImage` for the home hero, the FAQ photo and the two banners, so each page downloads one of its desktop and phone photos instead of both. Each source now has `sizes`: phones load a 1080px file in place of a 3840px one. The phone source carries its own width and height, so the page no longer jumps about 270px on phones when the photo loads. Nothing moved, except that the desktop FAQ questions start 6px higher: the old photo was an inline image with a 6px line gap under it.
+  - Not changed: cream on the brand red is 3.7:1, below WCAG's 4.5:1 for small text, but brand colours need the client's sign-off. The forms' accessibility (the success modal's focus, error announcements) and their shared CSS are part of the move to the CMS.
+- Every dark rule is written once, as `light-dark()`, with `color-scheme` on `:root` (`docs/site.md` → Quirks → Dark theme): no dark blocks are left. The two fonts are variables (`--displayFont`, `--bodyFont`), and every font size inside `main` scales with `--textScale`. Both steps were checked by screenshots of every page, light and dark: nothing moved. Two changes on purpose: the footer buttons' same-colour dark border is gone (the dark Contact Us button is 62px tall like the rest), and the dark footer Book Now's text is cream again (the audit had turned it blue).
+- The accessibility menu (`docs/site.md` → Quirks → Accessibility menu): Dark Theme, Remove Font Style, Font Size (four steps) and Reset, remembered in the visitor's browser and applied before the first paint by `public/applyAccessSettings.js` (no `dangerouslySetInnerHTML`). Font size and font apply to the page content only. On desktop the icon sits at the right edge under the navbar and follows it up when it rolls up; on phones it sits in the navbar left of the hamburger, like legacy_tattoo's. The menu slides in from the right edge. Its look was decided with Rich. On phones a page title is capped at `15vw` and long words break, so nothing overflows at the largest size.
+- Lighthouse (production build, every page, mobile and desktop): accessibility 96 to 97, best practices 100, SEO 100. The only failure is the contrast above (the footer's Book Now; in the dark theme every red button), left as is by Rich's decision.
+
 Next, each its own task:
 
 1. **Finish onboarding to `client-kit`** (`docs/site.md` → Onboarding status, steps 0, 5 and 6). Rich adds this repo to the `claude-code-3dwd` token's repositories, so `gh` can open pull requests here. Rich sets up the repo's auto-merge, head-branch deletion and `main` ruleset (requiring `cms` and `check`), plus the Vercel Ignored Build Step and the `HEADLESS_CMS_*` env vars. Then the backend session sets `autoMerge: true`.
 2. **The static image folder:** the client's folder in `do4shdwcc`, which Rich is asking the client for, to narrow its remotePattern.
-3. **Forms through the CMS** (Standard on every site): both forms onto the contact route (Resend). Rich tells the client on merge.
+3. **Forms through the CMS** (Standard on every site, issue #112): both forms onto the contact route (Resend). On hold until Rich has spoken with the client, since the owners' emails change; Rich tells the client on merge.
 4. **Abilities**, once the site owner creates content in the portal and Rich decides where it goes: build its `getX()`, rendering and tests from its doc in `docs/cms/`, and record it in `docs/site.md`.
-5. **The accessibility menu** (Standard on every site): a nice-to-have, once Rich decides its look.
-6. **Decisions for Rich:** `rel` on the external links, and the unused files in `public/`.
+5. **Back to the scaffold** (frontend_scaffold issue #38, with every decision recorded there): the accessibility menu's pattern from this site (`light-dark()`, the `data-` settings, `public/applyAccessSettings.js`, `useAccessSettings`, the slide-in) and `ResponsiveImage`'s changes (the `mobileQuery` option, and the mobile source's `sizes`, width and height). Then the backend session writes it into client-kit's docs for every client.
+6. **Decisions for Rich:** the unused files in `public/`, and the brand red's contrast with the client, if it comes up (a button red of `#b45236` would pass with cream).
 
 ## Plan Authoring
 

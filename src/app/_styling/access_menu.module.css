@@ -1,0 +1,204 @@
+/* The accessibility menu and its open button (AccessMenu.jsx), from the scaffold's, with each
+   colour written once (light-dark()). On desktop the icon sits at the window's right edge under
+   the navbar, and the menu slides in from that edge; on phones the icon sits in the navbar, left
+   of the hamburger. Both sit outside main, so their text never scales with Font Size or loses its
+   font. */
+
+/* The open button */
+
+.accessIcon {
+  position: fixed;
+  top: var(--navHeight);
+  right: 0;
+  /* Just under the navbar (1000), so the navbar's shadow falls across the icon unbroken. */
+  z-index: 999;
+  /* A 1em square with the padding inside it, instead of the global button size. */
+  width: 1em;
+  height: 1em;
+  padding: 0.75rem;
+  font-size: 64px;
+  /* The navbar's link colour: blue in the light theme, cream in the dark. */
+  color: light-dark(var(--gbBlue), var(--foreground));
+  background-color: var(--background);
+  /* No visible border or shadow: its hover (the site's button hover) shows its shape. */
+  border: 1px solid transparent;
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  transition:
+    top 0.3s ease,
+    color 0.2s ease-in-out,
+    background-color 0.2s ease-in-out;
+}
+
+/* The icons fill their buttons inside the padding. */
+.accessIcon svg,
+.sizeItem svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The menu */
+
+.accessMenu {
+  /* The dark theme's dimmer grey for the lines between rows: 40% of the light grey over the dark
+     background. */
+  --dimGray: color-mix(in srgb, var(--gbGrayButton) 40%, var(--gbBlue));
+  position: fixed;
+  top: var(--navHeight);
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  padding: 1rem 2rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  color: var(--foreground);
+  background-color: var(--background);
+  /* A grey border and the site's card shadow; in the dark theme a transparent border (keeping the
+     size) and a darker shadow, so the menu still stands off the page. */
+  border: 1px solid light-dark(var(--gbGrayButton), transparent);
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  box-shadow: 0 0 10px light-dark(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.8));
+  /* Closed, the menu waits past the right edge (its own width, plus room for its shadow) and is
+     hidden once the slide out ends, so nothing inside it can be reached. Open (.open), it slides
+     in to the left, in the phone menu's time (0.3s). globals.css turns the slide off for reduced
+     motion. */
+  visibility: hidden;
+  transform: translateX(calc(100% + 1rem));
+  transition:
+    top 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+.accessMenu.open {
+  visibility: visible;
+  transform: translateX(0);
+  transition-delay: 0s;
+}
+
+.headerSection,
+.controlSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid light-dark(var(--gbGrayButton), var(--dimGray));
+}
+
+.headerSection {
+  padding-bottom: 0.5rem;
+}
+
+.controlSection {
+  padding-block: 0.5rem;
+}
+
+.menuHeader {
+  font-weight: bold;
+  margin: 0;
+}
+
+.controlItem {
+  padding: 0.6rem 0;
+  margin: 0;
+}
+
+/* The menu's buttons are grey in both themes. In the light theme they take the site's blue hover;
+   in the dark theme they stay grey. */
+.resetButton,
+.sizeItem {
+  color: black;
+  background-color: var(--gbGrayButton);
+}
+
+@media (hover: hover) {
+  .resetButton:hover,
+  .sizeItem:hover {
+    color: light-dark(var(--background), black);
+    background-color: light-dark(var(--gbBlue), var(--gbGrayButton));
+  }
+}
+
+.resetButton {
+  width: auto;
+  padding: 0.6rem 1rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  align-self: flex-end;
+  margin-top: 1rem;
+}
+
+.resizingContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* The −, + and X buttons. */
+.sizeItem {
+  /* A 1em square, padding inside, as for .accessIcon. */
+  width: 1em;
+  height: 1em;
+  padding: 0.6rem;
+  margin: 0.4rem 0;
+  font-size: 40px;
+}
+
+.sizeItem:disabled {
+  /* Stays grey on hover too: there is no further step that way. */
+  color: black;
+  background-color: var(--gbGrayButton);
+  opacity: 0.4;
+  cursor: default;
+}
+
+.indicators {
+  display: flex;
+}
+
+.indicator {
+  font-size: 12px;
+  margin: 0.2rem;
+  color: var(--gbGrayButton);
+}
+
+.indicator.active {
+  color: light-dark(var(--foreground), var(--gbRed));
+}
+
+/* On desktop, once the navbar rolls up (data-compact on its header, Navbar.jsx), the icon and the
+   menu move up with it, in the bar's own time, so no gap opens under the bar. */
+@media (min-width: 1301px) {
+  :root:has(header[data-compact]) :is(.accessIcon, .accessMenu) {
+    top: var(--navHeightCompact);
+  }
+}
+
+@media (max-width: 1300px) {
+  /* On phones the icon sits in the navbar, just left of the hamburger: the same 45.5px square,
+     centred in the 82px bar (above its 1px bottom border), and a bare icon like legacy_tattoo's.
+     One layer above the bar (later in the page than it, at the same z-index). Keep it in step
+     with the hamburger's size (#hamMenuContainer in navbar.module.css) and the bar's height. */
+  .accessIcon {
+    top: calc((var(--navHeight) - 1px - 45.5px) / 2);
+    right: calc(var(--sideMargin) + 45.5px + 0.5rem);
+    z-index: 1000;
+    width: 45.5px;
+    height: 45.5px;
+    padding: 0.5rem;
+    background-color: transparent;
+    border-radius: 5px;
+  }
+
+  /* The full width under the bar. */
+  .accessMenu {
+    width: 100%;
+    border-right: 1px solid light-dark(var(--gbGrayButton), transparent);
+    border-radius: 0;
+  }
+}
