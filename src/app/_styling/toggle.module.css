@@ -1,0 +1,40 @@
+/* The on/off switch in the accessibility menu (Toggle.jsx). */
+.toggleSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.toggleContainer {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  background: linear-gradient(45deg, #908c8c, rgba(255, 255, 255, 0.87));
+  height: 26px;
+  box-shadow: inset 5px 5px 10px #7d7b7b;
+  border-radius: 50px;
+  width: 52px;
+  /* Reset the global button size so the switch keeps its shape. */
+  padding: 0;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.toggleButton {
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.87);
+  height: 20px;
+  width: 20px;
+  top: 2.5px;
+  left: 4px;
+  border-radius: 50px;
+  transition: left 0.3s ease-in-out;
+  margin-bottom: 0rem;
+}
+
+.toggled {
+  left: calc(100% - 26px);
+}

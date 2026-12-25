@@ -1,55 +1,90 @@
+/* The navbar, fixed to the top of the window, a solid bar with a border and a light shadow over
+   the page scrolling behind it. globals.css pads the page by its full height (--navHeight). */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: var(--background);
+  /* Shared with the open mobile menu, which takes over the bar's bottom edge. No line in the dark
+     theme: transparent rather than none, so the bar keeps the height --navHeight counts on. The
+     shadow is darker there, so it still shows on the dark blue. */
+  --barEdge: 1px solid light-dark(var(--gbGrayButton), transparent);
+  --barShadow: 0 4px 24px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.2));
+  border-bottom: var(--barEdge);
+  box-shadow: var(--barShadow);
+}
+
 .nav {
   display: flex;
   flex-direction: row;
-  justify-content: space-evenly;
+  justify-content: space-between;
   align-items: center;
-  color: var(--gbBlue);
-  margin-top: 2rem;
-  margin-bottom: 4rem;
+  color: light-dark(var(--gbBlue), var(--foreground));
+  /* The same side margins as main, so the logo and Book here line up with the page. */
+  padding: 1rem max(var(--sideMargin), (100% - 1600px) / 2);
 }
 
 .navLogoContainer {
   display: flex;
-  justify-content: center;
   align-items: center;
   height: 100px;
   width: 320px;
-  border-radius: 5px;
-  overflow: hidden;
 }
-.navLogo {
-  width: 300px;
-  height: auto;
+/* The logo file is square with space around the artwork: the image shows its middle strip,
+   cropped by object-fit, so the link's focus ring fits the visible logo. The strip sits 2px below
+   the file's middle, where the logo has always sat in the bar. */
+.navLogo,
+.navLogoMobile {
+  object-fit: cover;
+  object-position: center calc(50% - 2px);
 }
 
-.navLogoDark {
-  display: none;
+.navLogo {
+  display: block;
+  width: 300px;
+  height: 100px;
+}
+
+/* The rolled-up bar (Navbar.jsx): 77px in place of 133px, border included. */
+.nav,
+.navLogoContainer,
+.navLogo {
+  transition: all 0.3s ease;
+}
+
+.compact .nav {
+  padding-block: 0.5rem;
+}
+
+/* Only the height: the box keeps its width, so the links don't slide as the bar rolls up. */
+.compact .navLogoContainer {
+  height: 60px;
+}
+
+.compact .navLogo {
+  width: 180px;
+  height: 60px;
 }
 
 .link,
 .buttonText {
-  font-family: "IntroRust", Arial, sans-serif;
-  font-size: 20px;
+  font-family: var(--displayFont);
 }
 
+/* Book here is the one smaller button (docs/site.md → Button size): it fits inside the logo row,
+   so it never sets the bar's height. */
+.buttonText {
+  width: auto;
+  padding: 0.75rem 1.5rem;
+}
+
+/* The phone bar and its menu are hidden on desktop, out of the tab order too. */
+.mobileNav,
 .navLogoMobile,
-.navLogoMobileDark,
-.menu {
+.menuPanel {
   display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  .nav {
-    color: var(--foreground);
-  }
-  .navLogo {
-    display: none;
-  }
-  .navLogoDark {
-    display: block;
-    width: 300px;
-    height: auto;
-  }
 }
 
 @media (max-width: 1300px) {
@@ -62,28 +97,30 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    height: 100px;
-    overflow: hidden;
+    height: 82px;
+    /* The page margins: the logo and the hamburger sit at them. */
+    padding-inline: var(--sideMargin);
   }
 
+  /* The phone bar keeps one size: it doesn't roll up. The logo shows its file's middle strip, as
+     on desktop, short enough that the link's focus ring fits inside the bar. */
   .navLogoMobile {
     display: block;
-    width: 220px;
-    height: auto;
-    margin-left: 1rem;
+    width: 180px;
+    height: 60px;
   }
 
   /* hamburger */
 
   #hamMenuContainer {
-    background-color: var(--gbGrayButton);
+    background-color: light-dark(var(--gbGrayButton), var(--gbRed));
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
-    margin: -1rem 1.5rem 0rem 0rem;
     width: 45.5px;
     height: 45.5px;
+    padding: 0;
     border-radius: 5px;
     transition: all 0.5s ease-in-out;
   }
@@ -92,7 +129,7 @@
     position: relative;
     width: 25px;
     height: 3px;
-    background: var(--gbBlue);
+    background: light-dark(var(--gbBlue), var(--foreground));
     border-radius: 5px;
     transition: all 0.5s ease-in-out;
     display: block;
@@ -105,7 +142,7 @@
     position: absolute;
     width: 25px;
     height: 3px;
-    background: var(--gbBlue);
+    background: light-dark(var(--gbBlue), var(--foreground));
     border-radius: 5px;
     transition: all 0.5s ease-in-out;
     transform-origin: center;
@@ -141,57 +178,60 @@
     top: 0;
   }
 
-  .menu {
+  /* The menu's panel, right under the bar. It slides down to open: a one-row grid growing from
+     no height to the menu's, with the menu clipped as it grows. Closed, it is hidden once the
+     slide ends, so its links can't be reached. */
+  .menuPanel {
     position: absolute;
+    top: 100%;
+    left: 0;
     width: 100%;
-    margin: 0rem;
-    padding: 0rem;
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
     background-color: var(--background);
-    border-bottom: 1px solid var(--gbGrayText);
-    border-top: 1px solid var(--gbGrayText);
+    border-bottom: var(--barEdge);
+    box-shadow: var(--barShadow);
+    /* Only below: the shadow's blur would otherwise shade the seam with the bar above. */
+    clip-path: inset(0 0 -48px 0);
+    transition:
+      grid-template-rows 0.3s ease,
+      visibility 0s linear 0.3s;
   }
 
-  .menu.active {
-    display: block;
-    text-align: center;
-    z-index: 1000;
+  .menuPanelOpen {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
   }
+
+  .menu {
+    min-height: 0;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* While the menu is open, the bar and the menu read as one panel: the border and the shadow
+     move to the menu's bottom. The border stays, transparent, so the bar keeps its height. */
+  .menuOpen {
+    border-bottom-color: transparent;
+    box-shadow: none;
+  }
+
   .navItem {
-    color: var(--gbBlue);
+    color: light-dark(var(--gbBlue), var(--foreground));
     font-size: 22px;
     margin: 1rem 0rem 1rem 0rem;
   }
 
+  /* Left-aligned at the page margin, in line with the logo. */
   .link {
-    padding: 1rem;
+    padding: 1rem var(--sideMargin);
   }
 
-  @media (prefers-color-scheme: dark) {
-    .mobileNav {
-      background-color: var(--background);
-    }
-    .navLogoMobile {
-      display: none;
-    }
-    .navLogoMobileDark {
-      display: block;
-      width: 220px;
-      height: auto;
-      margin-right: 3rem;
-    }
-    .menuButtonBurger,
-    .menuButtonBurger::before,
-    .menuButtonBurger::after {
-      background-color: var(--foreground);
-    }
-    .menu {
-      background-color: var(--gbBlue);
-    }
-    .navItem {
-      color: var(--foreground);
-    }
-    #hamMenuContainer {
-      background-color: var(--gbRed);
-    }
+  .menuLink {
+    display: block;
+    font-weight: bold;
   }
 }

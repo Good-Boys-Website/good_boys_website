@@ -1,65 +1,59 @@
-.page {
-  font-family: "InstrumentSans", Arial, sans-serif;
-  color: var(--gbBlue);
+/* Each part of the page is a row: its copy at the left margin, its photo at the right, both
+   starting at the row's top. main's gap (the section gap) sits between the rows. */
+.row {
   display: flex;
-  flex-direction: row;
   justify-content: space-between;
-  margin: 0rem 4rem 8rem 4rem;
-  min-height: 100vh;
-  line-height: 1.5;
+  align-items: flex-start;
 }
 
-.leftSection {
+.copy {
   display: flex;
   flex-direction: column;
-  padding-bottom: 8rem;
   width: 560px;
 }
 
 .header {
-  font-size: 68px;
-  padding-top: 2rem;
-  margin-bottom: 2rem;
-  line-height: 1.5;
-  width: 620px;
+  margin-bottom: var(--headingGap);
+  max-width: 620px;
 }
 
 .subheader {
   font-weight: 600;
-  color: var(--gbGrayText);
-  font-size: 26px;
+  color: light-dark(var(--gbGrayText), var(--darkModeGray));
+  font-size: var(--subheaderText);
 }
 
 .copyHeader {
-  font-family: "IntroRust", Arial, sans-serif;
-  font-size: 28px;
-  padding-top: 4rem;
+  margin-bottom: var(--headingGap);
+}
+
+/* "Who we are" follows the title and subheader at the heading gap, like the content under every
+   page's title. (The phone photo between them is hidden on desktop.) */
+.photoMobile + .copyHeader {
+  margin-top: var(--headingGap);
 }
 
 .copySection {
-  color: var(--gbGrayText);
+  color: light-dark(var(--gbGrayText), var(--darkModeGray));
+  font-size: var(--bodyText);
   font-weight: 400;
-  padding-top: 2rem;
+  margin-top: 2rem;
 }
 
+/* The first paragraph under a heading sits at the heading gap. */
+.copyHeader + .copySection {
+  margin-top: 0;
+}
+
+/* Book Now closes the Our Mission copy, at its left edge, like the hero's booking buttons. */
 .buttonLink {
-  align-self: center;
-}
-
-.button {
-  margin-top: 4rem;
-  width: 460px;
-}
-
-.sectionRight {
-  display: flex;
-  flex-direction: column;
+  align-self: flex-start;
+  margin-top: 2rem;
 }
 
 .photo {
   width: 500px;
   height: auto;
-  margin-top: 2rem;
   border-radius: 8px;
 }
 
@@ -88,75 +82,30 @@
   display: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  .page {
-    color: var(--foreground);
-  }
-  .subheader,
-  .copySection {
-    color: var(--darkModeGray);
-  }
-}
-
 /* mobile styling */
 @media (max-width: 1300px) {
-  .page {
-    margin: 0rem 0rem 4rem 0rem;
+  .row {
     flex-direction: column;
   }
-  .leftSection {
-    padding-bottom: 0rem;
-    margin: 0rem;
-  }
-  .leftSection,
-  .photoMobile,
-  .buttonLink {
-    width: 100%;
-  }
-  .header,
-  .subheader,
-  .copySection,
-  .copyHeader,
+  .copy,
+  .buttonLink,
   .button {
-    width: 90%;
-    margin: 0rem 1rem 0rem 1rem;
-  }
-  .header {
-    font-size: 48px;
-    padding-bottom: 2rem;
-  }
-  .subheader {
-    padding-bottom: 2rem;
-  }
-  .copyHeader {
-    padding-top: 2rem;
+    width: 100%;
   }
   .photoMobile {
     display: block;
-    height: auto;
     margin-top: 2rem;
   }
+  .subheader + .photoMobile {
+    margin-top: var(--headingGap);
+  }
+  /* The photo under the title ends the intro: the section gap before "Who we are". */
+  .photoMobile + .copyHeader {
+    margin-top: var(--sectionGap);
+  }
 
+  /* The desktop photos; on phones each has its copy between the paragraphs (.photoMobile). */
   .photo {
     display: none;
-  }
-  .buttonLink {
-    margin: 4rem 0rem 4rem 0rem;
-  }
-  .button {
-    color: var(--background);
-    background-color: var(--gbBlue);
-  }
-  @media (prefers-color-scheme: dark) {
-    .button {
-      color: var(--foreground);
-      background-color: var(--gbRed);
-    }
-  }
-}
-
-@media (min-width: 1600px) {
-  .page {
-    justify-content: space-evenly;
   }
 }

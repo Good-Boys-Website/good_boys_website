@@ -1,14 +1,22 @@
-// The site's footer: the mascot, the address, phone and email, the Book Now and Contact Us
-// buttons, the social links and the page links.
+// The site's footer: the mascot, the address, phone and email, and the Book Now and Contact Us
+// buttons, then the copyright line (its year kept current by CurrentYear), crediting 3D Web Dev
+// with a link to its site. The link opens in a new tab with rel="noopener", which still tells 3D
+// Web Dev's analytics the visit came from this site.
 import Image from "next/image";
 import Link from "next/link";
-import { FaFacebook, FaInstagram } from "react-icons/fa";
 
+import CurrentYear from "@/app/_components/CurrentYear";
 import { mascot } from "@/app/_data/data";
 
 import styles from "@/app/_styling/footer.module.css";
 
+const STUDIO_NAME = "3D Web Dev";
+const STUDIO_URL = "https://3dwebdev.com/";
+
 export default function Footer() {
+  // The Footer is a Server Component on a static page, so this is the year the site was built.
+  const buildYear = new Date().getFullYear();
+
   return (
     <footer className={`${styles.footer} fade-in`}>
       <section className={styles.footerCtas}>
@@ -36,48 +44,29 @@ export default function Footer() {
         </div>
         <div className={styles.buttonSection}>
           <Link href="/services">
-            <p className={styles.footerButtonOne}>BOOK NOW</p>
+            <span className={`gbButton ${styles.footerButtonOne}`}>
+              BOOK NOW
+            </span>
           </Link>
           <Link href="/contact_us">
-            <p className={styles.footerButton}>CONTACT US</p>
+            <span className={`gbButton ${styles.footerButton}`}>
+              CONTACT US
+            </span>
           </Link>
         </div>
       </section>
-      <section data-scroll-section className={styles.linkSection}>
-        <div className={styles.iconSection}>
-          <a
-            href="https://www.facebook.com/gboysdoggrooming"
-            aria-label="Good Boys Dog Grooming on Facebook"
-            target="_blank"
-          >
-            <FaFacebook className={styles.icon} />
+      <p className={styles.credit}>
+        <span className={styles.creditLine}>
+          &copy; <CurrentYear buildYear={buildYear} /> Good Boys Dog Grooming.
+        </span>{" "}
+        <span className={styles.creditLine}>
+          Website by{" "}
+          <a href={STUDIO_URL} target="_blank" rel="noopener">
+            {STUDIO_NAME}
           </a>
-          <a
-            href="https://www.instagram.com/gbdoggrooming/?hl=en"
-            aria-label="Good Boys Dog Grooming on Instagram"
-            target="_blank"
-          >
-            <FaInstagram className={styles.icon} />
-          </a>
-        </div>
-        <div className={styles.links}>
-          <Link href="/">
-            <p className={styles.link}>HOME</p>
-          </Link>
-          <Link href="/services">
-            <p className={styles.link}>SERVICES</p>
-          </Link>
-          <Link href="/faq">
-            <p className={styles.link}>FAQ</p>
-          </Link>
-          <Link href="/about">
-            <p className={styles.link}>ABOUT</p>
-          </Link>
-          <Link href="/staff">
-            <p className={styles.link}>STAFF</p>
-          </Link>
-        </div>
-      </section>
+          .
+        </span>
+      </p>
     </footer>
   );
 }

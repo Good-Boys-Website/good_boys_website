@@ -1,0 +1,18 @@
+/* The booking buttons (_components/BookingButtons.jsx): the hero's call to action, side by side at
+   the left page margin, under the hero photo. */
+.bookingSection {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 1300px) {
+  .bookingSection {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .bookingSection,
+  .bookingButton {
+    width: 100%;
+  }
+}

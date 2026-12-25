@@ -1,115 +1,67 @@
-.page {
-  font-family: "InstrumentSans", Arial, sans-serif;
-  color: var(--gbBlue);
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  line-height: 1.5;
-}
-
-.banner {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  margin-bottom: 4rem;
-  width: 100%;
-}
-
-.contactPhoto {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: contrast(60%);
-}
-
-.contactPhotoMobile {
-  display: none;
-}
-
-.bannerCopy {
-  display: flex;
-  flex-direction: column;
-  position: absolute;
-  text-align: center;
-  justify-content: center;
-  align-self: center;
-  line-height: 0.8;
-}
-
-.header {
-  line-height: 1.5;
-}
-
-.header,
-.subHeader {
-  font-size: 68px;
-  color: white;
-  z-index: 1000;
-}
-
-.subHeader {
-  font-size: 26px;
-}
-
 .headerHours {
-  font-size: 68px;
-  font-weight: 600;
-  padding-top: 2rem;
-  margin: 0rem 4rem 4rem 4rem;
+  margin-bottom: var(--headingGap);
 }
 
+/* The map at the left margin, the hours at the right, at least 4rem apart: on a narrower window
+   the hours list narrows, the map keeps its size. */
 .hoursLocationSection {
   display: flex;
   justify-content: space-between;
-  margin: 0rem 4rem 8rem 4rem;
+  gap: 4rem;
 }
 
 .map {
+  flex-shrink: 0;
   border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--cardShadow);
+}
+
+.hours {
+  flex: 0 1 636px;
 }
 
 .dayTime {
   display: flex;
   justify-content: space-between;
-  width: 636px;
   border-bottom: 1px solid var(--gbGrayButton);
 }
 
 .day,
 .time {
-  font-size: 20px;
+  font-size: calc(20px * var(--textScale));
   font-weight: 600;
   padding: 0.5rem 0rem 0.5rem 0rem;
 }
 
+/* The heading, subheader and form are one 600px column, centered on the page: the heading starts
+   at the fields' left edge. */
 .formSection {
   display: flex;
   flex-direction: column;
-  margin: 0rem 4rem 8rem 4rem;
+  align-self: center;
+  width: 600px;
 }
 
 .headerForm {
-  font-size: 68px;
-  font-weight: 600;
-  text-align: center;
+  margin-bottom: var(--headingGap);
 }
 
 .subHeaderForm {
-  font-size: 26px;
-  color: var(--gbGrayText);
-  text-align: center;
-  margin: 2rem 0rem 4rem 0rem;
+  font-size: var(--subheaderText);
+  color: light-dark(var(--gbGrayText), var(--darkModeGray));
+  margin-bottom: var(--headingGap);
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  align-self: center;
-  margin-bottom: 8rem;
-  width: 600px;
 }
 
+.formLabel {
+  padding: 1rem 1rem 0.5rem 0rem;
+}
+
+/* The first and last name side by side (one above the other on phones). */
 .nameSection {
   display: flex;
   flex-direction: row;
@@ -128,20 +80,39 @@
   margin-right: 0rem;
 }
 
-.formLabel {
-  padding: 1rem 1rem 0.5rem 0rem;
+/* The first labels sit at the heading gap, like a section's first line of copy. */
+.form > .nameSection:first-child .formLabel {
+  padding-top: 0;
+}
+
+/* On phones the names stack, and the last name's label keeps its space above. */
+@media (max-width: 1300px) {
+  .nameSection {
+    flex-direction: column;
+  }
+
+  .form > .nameSection:first-child .nameField:last-child .formLabel {
+    padding-top: 1rem;
+  }
 }
 
 .formInput,
 .formInputMessage,
 .formButton {
-  font-size: 18px;
+  font-size: calc(18px * var(--textScale));
   padding: 0.5rem;
   margin-bottom: 0.5rem;
   border: 1px solid var(--foreground);
   border-radius: 5px;
 }
 
+.formInput,
+.formInputMessage {
+  /* Field: the browser's own field white in the light theme. */
+  background-color: light-dark(Field, var(--gbDarkCard));
+}
+
+/* The message box keeps the browser's textarea font, Arial. */
 .formInputMessage {
   font-family: Arial, Helvetica, sans-serif;
   height: 120px;
@@ -152,10 +123,10 @@
 }
 
 .formButton {
-  font-family: "IntroRust", Arial, sans-serif;
-  color: var(--foreground);
-  font-size: 18px;
-  background-color: var(--gbGrayButton);
+  font-family: var(--displayFont);
+  color: light-dark(var(--foreground), var(--gbCream));
+  font-size: calc(18px * var(--textScale));
+  background-color: light-dark(var(--gbGrayButton), var(--gbRed));
   padding: 1rem 1.4rem 1rem 1.4rem;
   border-radius: 8px;
   border: none;
@@ -163,138 +134,39 @@
   transition: 0.2s ease-in-out;
 }
 
-.formButton:hover {
-  color: var(--background);
-  background-color: var(--gbBlue);
+@media (hover: hover) {
+  .formButton:hover {
+    color: light-dark(var(--background), var(--gbBlue));
+    background-color: light-dark(var(--gbBlue), var(--gbGrayButton));
+  }
 }
 
 .validateMessage {
   font-weight: normal;
 }
 
-@media (prefers-color-scheme: dark) {
-  .page,
-  .headerHours,
-  .dayTime,
-  .headerForm,
-  .formInputMessage::placeholder {
-    color: var(--foreground);
-  }
-  .formButton {
-    color: var(--gbCream);
-    background-color: var(--gbRed);
-  }
-  .formButton:hover {
-    color: var(--gbBlue);
-    background-color: var(--gbGrayButton);
-  }
-  .formInput,
-  .formInputMessage {
-    background-color: var(--gbDarkCard);
-  }
-  .subHeaderForm {
-    color: var(--darkModeGray);
-  }
+/* The message's placeholder: the browser's own grey in the light theme. */
+.formInputMessage::placeholder {
+  color: light-dark(#757575, var(--foreground));
 }
 
 @media (max-width: 1300px) {
-  .banner {
-    flex-direction: column-reverse;
-    margin-bottom: 0rem;
-  }
-  .bannerCopy {
-    position: inherit;
-  }
-  .contactPhoto {
-    display: none;
-  }
-  .contactPhotoMobile {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .header,
-  .subHeader {
-    color: var(--gbBlue);
-    font-size: 48px;
-    line-height: 1.5;
-    text-align: start;
-    z-index: 999;
-    margin: 0rem 1rem 0rem 1rem;
-  }
-  .subHeader {
-    color: var(--gbGrayText);
-    font-size: 24px;
-    margin-top: 0rem;
-    margin-bottom: 4rem;
-  }
-  .formSection {
-    margin: 0rem;
-  }
   .dayTime,
-  .map {
+  .map,
+  .formSection {
     width: 100%;
   }
-
-  .header,
-  .subHeaderForm,
-  .form {
-    width: 90%;
-  }
-  .subHeaderForm {
-    text-align: left;
-    margin: 0rem 1rem 2rem 1rem;
-  }
-  .header,
-  .headerHours,
-  .headerForm {
-    font-size: 48px;
-    margin: 2rem 1rem 2rem 1rem;
-  }
-  .headerForm {
-    text-align: left;
-  }
+  /* Stacked: the map, then the hours 2rem below, like a photo above its copy. */
   .hoursLocationSection {
     flex-direction: column;
-    margin: 0rem 1rem 2rem 1rem;
+    gap: 2rem;
   }
-  .map {
-    margin-bottom: 6rem;
-  }
-  .formSection {
-    margin-bottom: 8rem;
-  }
-  .form {
-    margin-bottom: 4rem;
-  }
-  .nameSection {
-    flex-direction: column;
+  /* The desktop flex-basis would set the list's height in a column. */
+  .hours {
+    flex: none;
   }
   .formButton {
-    color: var(--background);
-    background-color: var(--gbBlue);
-  }
-  @media (prefers-color-scheme: dark) {
-    .header {
-      color: var(--foreground);
-    }
-    .subHeader {
-      color: var(--darkModeGray);
-    }
-    .formButton {
-      color: var(--foreground);
-      background-color: var(--gbRed);
-    }
-  }
-}
-
-@media (min-width: 1600px) {
-  .headerHours {
-    margin-left: 28rem;
-  }
-  .hoursLocationSection {
-    align-self: center;
-    flex-direction: row;
-    width: 1600px;
+    color: light-dark(var(--background), var(--foreground));
+    background-color: light-dark(var(--gbBlue), var(--gbRed));
   }
 }

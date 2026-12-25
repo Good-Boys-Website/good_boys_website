@@ -37,13 +37,9 @@ export default function ContactForm() {
 
   return (
     <>
-      <form
-        className={styles.form}
-        ref={formRef}
-        onSubmit={handleSubmit}
-        encType="multipart/form-data"
-        method="post"
-      >
+      <form className={styles.form} ref={formRef} onSubmit={handleSubmit}>
+        {/* Two fields, as the EmailJS contact template reads them (owner_first_name and
+            owner_last_name), until the form moves to the CMS (issue #112). */}
         <div className={styles.nameSection}>
           <div className={styles.nameField}>
             <label className={styles.formLabel} htmlFor="contact-first-name">

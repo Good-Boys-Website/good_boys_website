@@ -1,5 +1,11 @@
-// The site's own data that isn't CMS content: the quote form's options, the reviews, the FAQs,
-// the staff and the mascot image.
+// The site's own data that isn't CMS content: the MoeGo links, the quote form's options, the
+// reviews, the FAQs, the staff and the mascot image.
+
+// Booking happens in MoeGo: its online booking, and the intake form for new clients.
+export const MOEGO_BOOKING_URL =
+  "https://booking.moego.pet/ol/GoodBoysDogGrooming/book";
+export const MOEGO_NEW_CLIENT_URL =
+  "https://form.moego.pet/go/form?formId=531fada1d9c04b85995a109b44359401";
 
 export const services = [
   "Grooming",

@@ -1,5 +1,6 @@
 // An image that takes `visibleClassName` while it is in view, for the fade-in-on-scroll photos.
-// The page's CSS module owns both classes; every other prop goes to next/image.
+// The page's CSS module owns both classes; every other prop goes to next/image. The global reveal
+// class shows it at once for visitors who ask for less motion (globals.css).
 "use client";
 
 import Image from "next/image";
@@ -17,7 +18,7 @@ export default function RevealImage({
   return (
     <Image
       ref={ref}
-      className={`${className} ${isVisible ? visibleClassName : ""}`}
+      className={`reveal ${className} ${isVisible ? visibleClassName : ""}`}
       alt={alt}
       {...imageProps}
     />

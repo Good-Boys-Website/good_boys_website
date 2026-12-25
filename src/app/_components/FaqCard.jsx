@@ -1,4 +1,5 @@
-// One question and answer on the FAQ page. The answer fades in once most of the card is in view.
+// One question and answer on the FAQ page: the question is the answer's heading (an h2). The answer
+// fades in once most of the card is in view.
 "use client";
 
 import { useVisibility } from "@/app/_hooks/useVisibility";
@@ -12,9 +13,11 @@ export default function FaqCard({ question, answer }) {
 
   return (
     <li ref={ref} className={styles.faq}>
-      <p className={styles.question}>{question}</p>
+      <h2 className={styles.question}>{question}</h2>
       <div className={styles.divider}></div>
-      <p className={`${styles.answer} ${isVisible ? styles.visible : ""}`}>
+      <p
+        className={`reveal ${styles.answer} ${isVisible ? styles.visible : ""}`}
+      >
         {answer}
       </p>
     </li>
