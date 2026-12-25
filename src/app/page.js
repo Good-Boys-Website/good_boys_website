@@ -8,7 +8,7 @@ import QuoteButton from "@/app/_components/QuoteButton";
 import ResponsiveImage from "@/app/_components/ResponsiveImage";
 import QuoteForm from "@/app/_components/forms/QuoteForm";
 import { reviews } from "@/app/_data/data";
-import { heroPhoto, MOBILE_QUERY } from "@/app/_data/photos";
+import { heroPhoto, MOBILE_QUERY, photoSizes } from "@/app/_data/photos";
 
 import styles from "@/app/_styling/landing_page.module.css";
 
@@ -23,7 +23,7 @@ function ReviewCard({ review, name }) {
 
 export default function Home() {
   return (
-    <main className={`${styles.page} fade-in`}>
+    <main className={styles.page}>
       <section>
         <h1 className={styles.header}>
           Your dog called - They want a makeover.
@@ -63,6 +63,7 @@ export default function Home() {
         </div>
         <Image
           className={styles.sectionPhoto}
+          sizes={photoSizes(450)}
           src="https://res.cloudinary.com/do4shdwcc/image/upload/v1744333191/IMG_6897_aogyjy.jpg"
           alt="A brown and white Standard Poodle on the grooming table after a fresh trim"
           width={3024}
@@ -97,6 +98,7 @@ export default function Home() {
         </div>
         <Image
           className={styles.sectionPhoto}
+          sizes={photoSizes(450)}
           src="https://res.cloudinary.com/do4shdwcc/image/upload/v1744333190/IMG_5850_kj7igd.jpg"
           alt="A senior dog in a blue towel waiting in the bathing tub"
           width={3024}
@@ -134,6 +136,7 @@ export default function Home() {
         </div>
         <Image
           className={styles.sectionPhoto}
+          sizes={photoSizes(450)}
           src="https://res.cloudinary.com/do4shdwcc/image/upload/v1744333190/IMG_9259_tb4coe.jpg"
           alt="A freshly groomed doodle in a pink Valentine's bandana on the grooming table"
           width={3024}

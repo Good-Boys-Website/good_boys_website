@@ -18,7 +18,7 @@ export default function Footer() {
   const buildYear = new Date().getFullYear();
 
   return (
-    <footer className={`${styles.footer} fade-in`}>
+    <footer className={styles.footer}>
       <section className={styles.footerCtas}>
         <div className={styles.leftContainer}>
           <Image

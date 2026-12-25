@@ -17,7 +17,7 @@ export const metadata = {
 
 export default function Faq() {
   return (
-    <main className="fade-in">
+    <main>
       <section>
         <h1 className={styles.header}>You have questions - we have answers.</h1>
         <p className={styles.subheader}>

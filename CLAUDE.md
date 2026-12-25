@@ -28,9 +28,9 @@ This site's details (URL, Vercel project, media and image folders, pages, the fo
 - CMS data: one `server-only` `cmsFetch()` plus a `getX()` function per resource (none yet), and `src/app/api/revalidate/route.js` for on-demand revalidation
 - Forms: the quote form (home page) and the contact form (`/contact_us`) send through EmailJS from the browser (`_hooks/useEmailForm.js`), each to its own EmailJS template. They move to the CMS's contact route next (`docs/cms/contact.md`), which emails through Resend; the client is told of the move when that PR merges.
 - Breed picker: Headless UI's Combobox (`@headlessui/react`)
-- Fonts: IntroRust and InstrumentSans, local files loaded with `next/font/local` in `layout.js`
+- Fonts: IntroRust and InstrumentSans, local WOFF2 files trimmed to Latin (`docs/site.md` → Quirks → Performance), loaded with `next/font/local` in `layout.js`
 - Images: `next/image`. The site's own images are in Good Boys' own Cloudinary account (`do4shdwcc`); CMS images will come from this site's upload folder in 3DWD's Cloudinary account.
-- Analytics: Google Analytics (gtag), in `layout.js`
+- Analytics: Google Analytics (gtag), in `layout.js`, loaded when the page is idle (`lazyOnload`)
 - Icons: `react-icons`
 - Testing: Vitest
 - Hosting: Vercel
@@ -59,7 +59,7 @@ root
 │       ├── _data/
 │       │   ├── data.js           *the site's own data: the MoeGo links, quote form options, reviews, FAQs, staff, the mascot
 │       │   └── photos.js         *the logo and the desktop/phone photo pairs, for the two image components
-│       ├── _fonts/               *IntroRust-Base.otf and InstrumentSans.ttf
+│       ├── _fonts/               *IntroRust-Base.woff2 and InstrumentSans.woff2 (trimmed to Latin)
 │       ├── _hooks/               *client-only UI hooks: useAccessSettings (the menu's settings), useEmailForm (EmailJS), useScrolledPast (the navbar's roll-up), useVisibility
 │       ├── _layout/              *Navbar.jsx and Footer.jsx
 │       ├── _lib/
@@ -181,7 +181,7 @@ Hooks there handle browser interaction (a modal, a menu, scroll visibility) and 
 Add `"use client"` only to a small interactive island. No Context or state library unless more than one component actually needs the value.
 
 **Every image goes through `next/image`:**
-CMS images use the `src`, `width`, `height` and `altText` the CMS sends (`alt={altText}`), styled `max-width: 100%; height: auto`. The site's own images live in `public/` or in its own Cloudinary folder (`docs/site.md`), and also carry real `width`, `height` and alt.
+CMS images use the `src`, `width`, `height` and `altText` the CMS sends (`alt={altText}`), styled `max-width: 100%; height: auto`. The site's own images live in `public/` or in its own Cloudinary folder (`docs/site.md`), and also carry real `width`, `height` and alt, plus `sizes` (how wide each is shown, `photoSizes()` in `_data/photos.js`), so a phone never downloads the desktop file (`docs/site.md` → Quirks → Performance).
 
 **The site's own data:**
 Data the site uses that isn't CMS content (a list of its own photos, for example) lives in `_data/`.
@@ -333,9 +333,15 @@ When Rich says to commit, first update Progress below to describe the state afte
 - The accessibility menu (`docs/site.md` → Quirks → Accessibility menu): Dark Theme, Remove Font Style, Font Size (four steps) and Reset, remembered in the visitor's browser and applied before the first paint by `public/applyAccessSettings.js` (no `dangerouslySetInnerHTML`). Font size and font apply to the page content only. On desktop the icon sits at the right edge under the navbar and follows it up when it rolls up; on phones it sits in the navbar left of the hamburger, like legacy_tattoo's. The menu slides in from the right edge. Its look was decided with Rich. On phones a page title is capped at `15vw` and long words break, so nothing overflows at the largest size.
 - Lighthouse (production build, every page, mobile and desktop): accessibility 96 to 97, best practices 100, SEO 100. The only failure is the contrast above (the footer's Book Now; in the dark theme every red button), left as is by Rich's decision.
 
+`performance` branch:
+
+- Lighthouse mobile performance from 76–85 (77 on the live home page) to 92–97 on every page; desktop 94–98 (`docs/site.md` → Quirks → Performance). The page-load fade on every page's content, navbar and footer is gone (Rich's decision: it cost about 15 points). The fonts are the same brand fonts as trimmed WOFF2 files (163KB → 60KB), checked element by element on every page: nothing moved. Every image has `sizes` (`photoSizes()` in `_data/photos.js`, and on the logos through `ResponsiveThemeImage`'s new `sizes` prop, for the scaffold too), and only Staff's first photo is `priority`. Google Analytics loads when the page is idle.
+- On the home page, the navbar logo scrolls back to the top.
+- Onboarding step 0 is done: `gh` opens pull requests here.
+
 Next, each its own task:
 
-1. **Finish onboarding to `client-kit`** (`docs/site.md` → Onboarding status, steps 0, 5 and 6). Rich adds this repo to the `claude-code-3dwd` token's repositories, so `gh` can open pull requests here. Rich sets up the repo's auto-merge, head-branch deletion and `main` ruleset (requiring `cms` and `check`), plus the Vercel Ignored Build Step and the `HEADLESS_CMS_*` env vars. Then the backend session sets `autoMerge: true`.
+1. **Finish onboarding to `client-kit`** (`docs/site.md` → Onboarding status, steps 5 and 6). Rich sets up the repo's auto-merge, head-branch deletion and `main` ruleset (requiring `cms` and `check`), plus the Vercel Ignored Build Step and the `HEADLESS_CMS_*` env vars. Then the backend session sets `autoMerge: true`.
 2. **The static image folder:** the client's folder in `do4shdwcc`, which Rich is asking the client for, to narrow its remotePattern.
 3. **Forms through the CMS** (Standard on every site, issue #112): both forms onto the contact route (Resend). On hold until Rich has spoken with the client, since the owners' emails change; Rich tells the client on merge.
 4. **Abilities**, once the site owner creates content in the portal and Rich decides where it goes: build its `getX()`, rendering and tests from its doc in `docs/cms/`, and record it in `docs/site.md`.
